@@ -1,0 +1,11 @@
+
+[skill]
+name = "pr-review"
+version = "1.0.0"
+summary = "PR review checklist and workflow"
+when_to_use = """
+Use this skill when reviewing a pull request, a branch, or a diff - yours or \
+somebody else's - and when deciding whether a change is safe to merge.
+"""
+license = "AGPL-3.0"
+created_by = "fl"

@@ -1,0 +1,2775 @@
+{
+ "board": {
+  "project": {
+   "path": "/home/operator/Lighthouse",
+   "name": "Lighthouse",
+   "lead": {
+    "kind": "agent",
+    "name": "Atlas"
+   },
+   "live_sessions": 3,
+   "sessions": {
+    "open": 3,
+    "working": 3,
+    "waiting_for_you": 0,
+    "waiting_on_permission": 0,
+    "waiting_on_question": 0,
+    "starting": 0,
+    "said": "3 sessions open: 3 working"
+   },
+   "coordinator_file": null,
+   "coordinator": {
+    "session_id": "s_coord1",
+    "running": true,
+    "state": "running",
+    "last_turn_failed": false
+   }
+  },
+  "progress": {
+   "passed": 34,
+   "total": 78,
+   "percent": 44
+  },
+  "pace": {
+   "per_shift": 11.6,
+   "shifts_left": 3.8
+  },
+  "bars": [
+   {
+    "start": "1998-09-30T10:00:00Z",
+    "passed": 9
+   },
+   {
+    "start": "1998-10-01T10:00:00Z",
+    "passed": 13
+   },
+   {
+    "start": "1998-10-02T21:00:00Z",
+    "passed": 18
+   },
+   {
+    "start": "1998-10-03T09:30:00Z",
+    "passed": 24
+   },
+   {
+    "start": "1998-10-04T09:00:00Z",
+    "passed": 29
+   },
+   {
+    "start": "1998-10-05T00:10:00Z",
+    "passed": 34
+   }
+  ],
+  "needs_you": [
+   {
+    "kind": "decision",
+    "text": "should agent update return an agent to the state it was in? Mobile app work waits on it.",
+    "card": "c11",
+    "goal": "c2",
+    "from": {
+     "kind": "agent",
+     "name": "Atlas",
+     "session_id": "s_atlas1"
+    },
+    "since": "1998-10-04T17:30:00Z",
+    "holds": 3,
+    "border": "red",
+    "seq": 188,
+    "options": [
+     "Keep its state",
+     "Start it fresh"
+    ]
+   },
+   {
+    "kind": "permission",
+    "text": "npm ci in dashboard/",
+    "card": "c13",
+    "goal": "c3",
+    "from": {
+     "kind": "agent",
+     "name": "Juno",
+     "session_id": "s_juno1"
+    },
+    "since": "1998-10-05T01:50:00Z",
+    "holds": 1,
+    "border": "red",
+    "session_id": "s_juno1",
+    "call_id": "call_7",
+    "tool": "Bash",
+    "summary": "npm ci in dashboard/",
+    "whole": "npm ci",
+    "grant_scope": "Bash npm *",
+    "facts": [
+     "Runs in the project folder"
+    ],
+    "details": [
+     "Matched the rule for package installs"
+    ],
+    "prompt_kind": "single",
+    "confirm": false
+   },
+   {
+    "kind": "session_question",
+    "text": "The session is asking a question. Open it to answer.",
+    "card": "c14",
+    "goal": "c3",
+    "from": {
+     "kind": "agent",
+     "name": "Kestrel",
+     "session_id": "s_kestrel1"
+    },
+    "since": "1998-10-05T01:55:00Z",
+    "holds": 1,
+    "border": "red",
+    "session_id": "s_kestrel1"
+   },
+   {
+    "kind": "question",
+    "text": "Which account should the store listing use?",
+    "card": "c18",
+    "goal": "c4",
+    "from": {
+     "kind": "agent",
+     "name": "Atlas",
+     "session_id": "s_atlas1"
+    },
+    "since": "1998-10-05T00:20:00Z",
+    "holds": 2,
+    "border": "amber",
+    "seq": 214,
+    "options": []
+   },
+   {
+    "kind": "question",
+    "text": "Is a dark theme wanted for launch?",
+    "card": null,
+    "goal": null,
+    "from": {
+     "kind": "agent",
+     "name": "Wren",
+     "session_id": "s_wren1"
+    },
+    "since": "1998-10-05T00:50:00Z",
+    "holds": 0,
+    "border": "sage",
+    "seq": 222,
+    "options": []
+   },
+   {
+    "kind": "review",
+    "text": "Manifest refusals",
+    "card": "c15",
+    "goal": "c3",
+    "from": {
+     "kind": "agent",
+     "name": "Atlas"
+    },
+    "since": "1998-10-04T16:00:00Z",
+    "holds": 1,
+    "border": "sage"
+   }
+  ],
+  "goals": [
+   {
+    "id": "c1",
+    "title": "Launch the site",
+    "detail": "",
+    "parent": null,
+    "owner": {
+     "kind": "agent",
+     "name": "Atlas"
+    },
+    "session_id": null,
+    "column": "doing",
+    "checks": [],
+    "passed": 0,
+    "total": 0,
+    "border": null,
+    "blocks": [],
+    "added_at": "1998-10-03T14:00:00Z",
+    "added_by": {
+     "kind": "agent",
+     "name": "Atlas"
+    },
+    "updated_at": "1998-10-05T01:42:00Z",
+    "cards": [
+     {
+      "id": "c5",
+      "title": "The four actions as a tool",
+      "detail": "",
+      "parent": "c1",
+      "owner": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "session_id": null,
+      "column": "next",
+      "checks": [
+       {
+        "text": "check 1",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 2",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 3",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 4",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 5",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       }
+      ],
+      "passed": 0,
+      "total": 5,
+      "border": null,
+      "blocks": [],
+      "added_at": "1998-10-03T14:00:00Z",
+      "added_by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "updated_at": "1998-10-05T01:42:00Z"
+     },
+     {
+      "id": "c6",
+      "title": "Page: three lenses",
+      "detail": "",
+      "parent": "c1",
+      "owner": {
+       "kind": "agent",
+       "name": "Juno"
+      },
+      "session_id": null,
+      "column": "next",
+      "checks": [
+       {
+        "text": "check 1",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 2",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 3",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 4",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 5",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 6",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 7",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       }
+      ],
+      "passed": 0,
+      "total": 7,
+      "border": null,
+      "blocks": [],
+      "added_at": "1998-10-03T14:00:00Z",
+      "added_by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "updated_at": "1998-10-05T01:42:00Z"
+     },
+     {
+      "id": "c7",
+      "title": "Order list and stock counts",
+      "detail": "",
+      "parent": "c1",
+      "owner": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "session_id": "s_atlas1",
+      "column": "doing",
+      "checks": [
+       {
+        "text": "check 1",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 2",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 3",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 4",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 5",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 6",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 7",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 8",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       }
+      ],
+      "passed": 3,
+      "total": 8,
+      "border": "red",
+      "blocks": [
+       "c5",
+       "c6"
+      ],
+      "added_at": "1998-10-03T14:00:00Z",
+      "added_by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "updated_at": "1998-10-05T01:42:00Z"
+     },
+     {
+      "id": "c8",
+      "title": "Delivery plan approved",
+      "detail": "",
+      "parent": "c1",
+      "owner": {
+       "kind": "person",
+       "name": "Owner"
+      },
+      "session_id": null,
+      "column": "done",
+      "checks": [
+       {
+        "text": "check 1",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "person",
+         "name": "Owner"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 2",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "person",
+         "name": "Owner"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 3",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "person",
+         "name": "Owner"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       }
+      ],
+      "passed": 3,
+      "total": 3,
+      "border": null,
+      "blocks": [],
+      "added_at": "1998-10-03T14:00:00Z",
+      "added_by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "updated_at": "1998-10-05T01:42:00Z"
+     }
+    ],
+    "progress": {
+     "passed": 6,
+     "total": 23,
+     "percent": 26
+    },
+    "slope": "uphill",
+    "shifts_left": 2.6
+   },
+   {
+    "id": "c2",
+    "title": "Mobile app",
+    "detail": "",
+    "parent": null,
+    "owner": {
+     "kind": "agent",
+     "name": "Atlas"
+    },
+    "session_id": null,
+    "column": "doing",
+    "checks": [],
+    "passed": 0,
+    "total": 0,
+    "border": null,
+    "blocks": [],
+    "added_at": "1998-10-03T14:00:00Z",
+    "added_by": {
+     "kind": "agent",
+     "name": "Atlas"
+    },
+    "updated_at": "1998-10-05T01:42:00Z",
+    "cards": [
+     {
+      "id": "c9",
+      "title": "Boot unit + watchdog",
+      "detail": "",
+      "parent": "c2",
+      "owner": {
+       "kind": "agent",
+       "name": "Wren"
+      },
+      "session_id": null,
+      "column": "next",
+      "checks": [
+       {
+        "text": "check 1",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 2",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 3",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 4",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 5",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 6",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       }
+      ],
+      "passed": 0,
+      "total": 6,
+      "border": null,
+      "blocks": [],
+      "added_at": "1998-10-03T14:00:00Z",
+      "added_by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "updated_at": "1998-10-05T01:42:00Z"
+     },
+     {
+      "id": "c10",
+      "title": "Per-device scope",
+      "detail": "",
+      "parent": "c2",
+      "owner": {
+       "kind": "agent",
+       "name": "Wren"
+      },
+      "session_id": "s_wren1",
+      "column": "doing",
+      "checks": [
+       {
+        "text": "a new device is paired with scope \"answer\"",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Wren"
+        },
+        "at": "1998-10-03T20:00:00Z"
+       },
+       {
+        "text": "\"read\" cannot answer a prompt",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Wren"
+        },
+        "at": "1998-10-03T21:00:00Z"
+       },
+       {
+        "text": "\"full\" can start a session",
+        "person": false,
+        "passed": true,
+        "proof": "\"full\" starts a session",
+        "by": {
+         "kind": "agent",
+         "name": "Wren"
+        },
+        "at": "1998-10-05T01:10:00Z"
+       },
+       {
+        "text": "the page shows each device's scope",
+        "person": false,
+        "passed": true,
+        "proof": "page shows scope",
+        "by": {
+         "kind": "agent",
+         "name": "Wren"
+        },
+        "at": "1998-10-05T01:42:00Z"
+       },
+       {
+        "text": "an \"answer\" device cannot change settings",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "scope change is recorded in the log",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "the pairing instructions match the controls",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       }
+      ],
+      "passed": 4,
+      "total": 7,
+      "border": "amber",
+      "blocks": [
+       "c9"
+      ],
+      "added_at": "1998-10-03T14:00:00Z",
+      "added_by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "updated_at": "1998-10-05T01:42:00Z"
+     },
+     {
+      "id": "c11",
+      "title": "agent update keeps state?",
+      "detail": "",
+      "parent": "c2",
+      "owner": {
+       "kind": "person",
+       "name": "Owner"
+      },
+      "session_id": null,
+      "column": "waiting",
+      "checks": [
+       {
+        "text": "Owner rules on it",
+        "person": true,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       }
+      ],
+      "passed": 0,
+      "total": 1,
+      "border": "red",
+      "blocks": [
+       "c10",
+       "c9"
+      ],
+      "added_at": "1998-10-03T14:00:00Z",
+      "added_by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "updated_at": "1998-10-05T01:42:00Z"
+     },
+     {
+      "id": "c12",
+      "title": "Devices pair once",
+      "detail": "",
+      "parent": "c2",
+      "owner": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "session_id": null,
+      "column": "done",
+      "checks": [
+       {
+        "text": "check 1",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 2",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 3",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 4",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 5",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 6",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 7",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 8",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 9",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       }
+      ],
+      "passed": 9,
+      "total": 9,
+      "border": null,
+      "blocks": [],
+      "added_at": "1998-10-03T14:00:00Z",
+      "added_by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "updated_at": "1998-10-05T01:42:00Z"
+     }
+    ],
+    "progress": {
+     "passed": 13,
+     "total": 23,
+     "percent": 57
+    },
+    "slope": "uphill",
+    "shifts_left": null
+   },
+   {
+    "id": "c3",
+    "title": "Backlog",
+    "detail": "",
+    "parent": null,
+    "owner": {
+     "kind": "agent",
+     "name": "Atlas"
+    },
+    "session_id": null,
+    "column": "doing",
+    "checks": [],
+    "passed": 0,
+    "total": 0,
+    "border": null,
+    "blocks": [],
+    "added_at": "1998-10-03T14:00:00Z",
+    "added_by": {
+     "kind": "agent",
+     "name": "Atlas"
+    },
+    "updated_at": "1998-10-05T01:42:00Z",
+    "cards": [
+     {
+      "id": "c13",
+      "title": "Page shows restart fact",
+      "detail": "",
+      "parent": "c3",
+      "owner": {
+       "kind": "agent",
+       "name": "Juno"
+      },
+      "session_id": null,
+      "column": "next",
+      "checks": [
+       {
+        "text": "check 1",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 2",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 3",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       }
+      ],
+      "passed": 0,
+      "total": 3,
+      "border": null,
+      "blocks": [],
+      "added_at": "1998-10-03T14:00:00Z",
+      "added_by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "updated_at": "1998-10-05T01:42:00Z"
+     },
+     {
+      "id": "c14",
+      "title": "Run clients under load",
+      "detail": "",
+      "parent": "c3",
+      "owner": {
+       "kind": "agent",
+       "name": "Kestrel"
+      },
+      "session_id": "s_kestrel1",
+      "column": "doing",
+      "checks": [
+       {
+        "text": "check 1",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Kestrel"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 2",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 3",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 4",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       }
+      ],
+      "passed": 1,
+      "total": 4,
+      "border": null,
+      "blocks": [],
+      "added_at": "1998-10-03T14:00:00Z",
+      "added_by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "updated_at": "1998-10-05T01:42:00Z"
+     },
+     {
+      "id": "c15",
+      "title": "Manifest refusals",
+      "detail": "",
+      "parent": "c3",
+      "owner": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "session_id": null,
+      "column": "waiting",
+      "checks": [
+       {
+        "text": "check 1",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 2",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 3",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 4",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 5",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 6",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "Owner accepts the change",
+        "person": true,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       }
+      ],
+      "passed": 6,
+      "total": 7,
+      "border": "sage",
+      "blocks": [],
+      "added_at": "1998-10-03T14:00:00Z",
+      "added_by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "updated_at": "1998-10-05T01:42:00Z"
+     },
+     {
+      "id": "c16",
+      "title": "Config check covers all",
+      "detail": "",
+      "parent": "c3",
+      "owner": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "session_id": null,
+      "column": "done",
+      "checks": [
+       {
+        "text": "check 1",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 2",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 3",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 4",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 5",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 6",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 7",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       }
+      ],
+      "passed": 7,
+      "total": 7,
+      "border": null,
+      "blocks": [],
+      "added_at": "1998-10-03T14:00:00Z",
+      "added_by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "updated_at": "1998-10-05T01:42:00Z"
+     }
+    ],
+    "progress": {
+     "passed": 14,
+     "total": 21,
+     "percent": 67
+    },
+    "slope": "downhill",
+    "shifts_left": 1.4
+   },
+   {
+    "id": "c4",
+    "title": "Release",
+    "detail": "",
+    "parent": null,
+    "owner": {
+     "kind": "agent",
+     "name": "Atlas"
+    },
+    "session_id": null,
+    "column": "doing",
+    "checks": [],
+    "passed": 0,
+    "total": 0,
+    "border": null,
+    "blocks": [],
+    "added_at": "1998-10-03T14:00:00Z",
+    "added_by": {
+     "kind": "agent",
+     "name": "Atlas"
+    },
+    "updated_at": "1998-10-05T01:42:00Z",
+    "cards": [
+     {
+      "id": "c17",
+      "title": "Signed release",
+      "detail": "",
+      "parent": "c4",
+      "owner": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "session_id": null,
+      "column": "next",
+      "checks": [
+       {
+        "text": "check 1",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 2",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 3",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 4",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 5",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 6",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 7",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 8",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 9",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       }
+      ],
+      "passed": 0,
+      "total": 9,
+      "border": null,
+      "blocks": [],
+      "added_at": "1998-10-03T14:00:00Z",
+      "added_by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "updated_at": "1998-10-05T01:42:00Z"
+     },
+     {
+      "id": "c18",
+      "title": "GitHub account",
+      "detail": "",
+      "parent": "c4",
+      "owner": {
+       "kind": "person",
+       "name": "Owner"
+      },
+      "session_id": null,
+      "column": "waiting",
+      "checks": [
+       {
+        "text": "account opened",
+        "person": true,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       }
+      ],
+      "passed": 0,
+      "total": 1,
+      "border": "amber",
+      "blocks": [
+       "c17"
+      ],
+      "added_at": "1998-10-03T14:00:00Z",
+      "added_by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "updated_at": "1998-10-05T01:42:00Z"
+     },
+     {
+      "id": "c19",
+      "title": "External review booked",
+      "detail": "",
+      "parent": "c4",
+      "owner": {
+       "kind": "person",
+       "name": "Owner"
+      },
+      "session_id": null,
+      "column": "done",
+      "checks": [
+       {
+        "text": "check 1",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "person",
+         "name": "Owner"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       }
+      ],
+      "passed": 1,
+      "total": 1,
+      "border": null,
+      "blocks": [],
+      "added_at": "1998-10-03T14:00:00Z",
+      "added_by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "updated_at": "1998-10-05T01:42:00Z"
+     },
+     {
+      "id": "c20",
+      "title": "Mirror on a second host",
+      "detail": "",
+      "parent": "c4",
+      "owner": null,
+      "session_id": null,
+      "column": "dropped",
+      "checks": [
+       {
+        "text": "check 1",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 2",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       }
+      ],
+      "passed": 0,
+      "total": 2,
+      "border": null,
+      "blocks": [],
+      "added_at": "1998-10-03T14:00:00Z",
+      "added_by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "updated_at": "1998-10-05T01:42:00Z"
+     }
+    ],
+    "progress": {
+     "passed": 1,
+     "total": 11,
+     "percent": 9
+    },
+    "slope": "level",
+    "shifts_left": null
+   },
+   {
+    "id": "c21",
+    "title": "Print edition",
+    "detail": "",
+    "parent": null,
+    "owner": {
+     "kind": "agent",
+     "name": "Atlas"
+    },
+    "session_id": null,
+    "column": "dropped",
+    "checks": [],
+    "passed": 0,
+    "total": 0,
+    "border": null,
+    "blocks": [],
+    "added_at": "1998-10-03T14:00:00Z",
+    "added_by": {
+     "kind": "agent",
+     "name": "Atlas"
+    },
+    "updated_at": "1998-10-05T01:42:00Z",
+    "cards": [
+     {
+      "id": "c22",
+      "title": "Pick a printer",
+      "detail": "",
+      "parent": "c21",
+      "owner": {
+       "kind": "agent",
+       "name": "Juno"
+      },
+      "session_id": null,
+      "column": "dropped",
+      "checks": [
+       {
+        "text": "check 1",
+        "person": false,
+        "passed": true,
+        "proof": "",
+        "by": {
+         "kind": "agent",
+         "name": "Atlas"
+        },
+        "at": "1998-10-04T12:00:00Z"
+       },
+       {
+        "text": "check 2",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       }
+      ],
+      "passed": 1,
+      "total": 2,
+      "border": null,
+      "blocks": [],
+      "added_at": "1998-10-03T14:00:00Z",
+      "added_by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "updated_at": "1998-10-05T01:42:00Z"
+     },
+     {
+      "id": "c23",
+      "title": "Proof the layout",
+      "detail": "",
+      "parent": "c21",
+      "owner": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "session_id": null,
+      "column": "dropped",
+      "checks": [
+       {
+        "text": "check 1",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 2",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       },
+       {
+        "text": "check 3",
+        "person": false,
+        "passed": false,
+        "proof": "",
+        "by": null,
+        "at": null
+       }
+      ],
+      "passed": 0,
+      "total": 3,
+      "border": null,
+      "blocks": [],
+      "added_at": "1998-10-03T14:00:00Z",
+      "added_by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "updated_at": "1998-10-05T01:42:00Z"
+     }
+    ],
+    "progress": {
+     "passed": 0,
+     "total": 0,
+     "percent": 0
+    },
+    "slope": "level",
+    "shifts_left": null
+   }
+  ],
+  "owners": [
+   {
+    "owner": {
+     "kind": "agent",
+     "name": "Atlas"
+    },
+    "doing": [
+     "c7"
+    ],
+    "queued": [
+     "c5",
+     "c17"
+    ],
+    "waiting": [
+     "c15"
+    ],
+    "last_seen": "1998-10-05T01:30:00Z",
+    "idle_minutes": null
+   },
+   {
+    "owner": {
+     "kind": "agent",
+     "name": "Wren"
+    },
+    "doing": [
+     "c10"
+    ],
+    "queued": [
+     "c9"
+    ],
+    "waiting": [],
+    "last_seen": "1998-10-05T01:42:00Z",
+    "idle_minutes": null
+   },
+   {
+    "owner": {
+     "kind": "agent",
+     "name": "Kestrel"
+    },
+    "doing": [
+     "c14"
+    ],
+    "queued": [],
+    "waiting": [],
+    "last_seen": "1998-10-05T01:20:00Z",
+    "idle_minutes": null
+   },
+   {
+    "owner": {
+     "kind": "agent",
+     "name": "Juno"
+    },
+    "doing": [],
+    "queued": [
+     "c6",
+     "c13"
+    ],
+    "waiting": [],
+    "last_seen": "1998-10-05T01:20:00Z",
+    "idle_minutes": 40
+   },
+   {
+    "owner": {
+     "kind": "person",
+     "name": "Owner"
+    },
+    "doing": [],
+    "queued": [],
+    "waiting": [
+     "c11",
+     "c18"
+    ],
+    "last_seen": "1998-10-04T17:00:00Z",
+    "idle_minutes": null
+   }
+  ],
+  "shifts": [
+   {
+    "start": "1998-10-05T00:10:00Z",
+    "end": "1998-10-05T01:42:00Z",
+    "by": [
+     "Wren",
+     "Kestrel",
+     "Atlas"
+    ],
+    "records": 14,
+    "checks_passed": 5,
+    "cards_done": [],
+    "goals": [
+     {
+      "card": "c2",
+      "from_percent": 30,
+      "to_percent": 39
+     },
+     {
+      "card": "c3",
+      "from_percent": 57,
+      "to_percent": 60
+     }
+    ],
+    "handoff": null,
+    "authors": [
+     {
+      "name": "Wren",
+      "kind": "agent"
+     },
+     {
+      "name": "Kestrel",
+      "kind": "agent"
+     },
+     {
+      "name": "Atlas",
+      "kind": "agent"
+     }
+    ]
+   },
+   {
+    "start": "1998-10-04T09:00:00Z",
+    "end": "1998-10-04T18:00:00Z",
+    "by": [
+     "Atlas"
+    ],
+    "records": 61,
+    "checks_passed": 22,
+    "cards_done": [
+     "c16",
+     "c8",
+     "c12"
+    ],
+    "goals": [
+     {
+      "card": "c3",
+      "from_percent": 31,
+      "to_percent": 57
+     }
+    ],
+    "handoff": "Delivery plan approved. Next: prepare the order list, confirm stock and arrange collection. The customer will choose a collection window.",
+    "authors": [
+     {
+      "name": "Atlas",
+      "kind": "agent"
+     }
+    ]
+   },
+   {
+    "start": "1998-10-03T09:30:00Z",
+    "end": "1998-10-03T19:00:00Z",
+    "by": [
+     "Atlas",
+     "Wren",
+     "Owner"
+    ],
+    "records": 40,
+    "checks_passed": 14,
+    "cards_done": [
+     "c19"
+    ],
+    "goals": [
+     {
+      "card": "c2",
+      "from_percent": 12,
+      "to_percent": 30
+     }
+    ],
+    "handoff": null,
+    "authors": [
+     {
+      "name": "Atlas",
+      "kind": "agent"
+     },
+     {
+      "name": "Wren",
+      "kind": "agent"
+     },
+     {
+      "name": "Owner",
+      "kind": "person"
+     }
+    ]
+   },
+   {
+    "start": "1998-10-02T21:00:00Z",
+    "end": "1998-10-03T05:00:00Z",
+    "by": [
+     "Atlas",
+     "Wren",
+     "Kestrel",
+     "Juno"
+    ],
+    "records": 52,
+    "checks_passed": 11,
+    "cards_done": [],
+    "goals": [],
+    "handoff": null,
+    "authors": [
+     {
+      "name": "Atlas",
+      "kind": "agent"
+     },
+     {
+      "name": "Wren",
+      "kind": "agent"
+     },
+     {
+      "name": "Kestrel",
+      "kind": "agent"
+     },
+     {
+      "name": "Juno",
+      "kind": "agent"
+     }
+    ]
+   },
+   {
+    "start": "1998-10-01T10:00:00Z",
+    "end": "1998-10-01T17:00:00Z",
+    "by": [
+     "Atlas"
+    ],
+    "records": 20,
+    "checks_passed": 6,
+    "cards_done": [],
+    "goals": [],
+    "handoff": null,
+    "authors": [
+     {
+      "name": "Atlas",
+      "kind": "agent"
+     }
+    ]
+   },
+   {
+    "start": "1998-09-30T10:00:00Z",
+    "end": "1998-09-30T16:00:00Z",
+    "by": [
+     "Atlas"
+    ],
+    "records": 15,
+    "checks_passed": 4,
+    "cards_done": [],
+    "goals": [],
+    "handoff": null,
+    "authors": [
+     {
+      "name": "Atlas",
+      "kind": "agent"
+     }
+    ]
+   }
+  ],
+  "briefing": {
+   "last": {
+    "start": "1998-10-04T09:00:00Z",
+    "end": "1998-10-04T18:00:00Z",
+    "by": [
+     "Atlas"
+    ],
+    "records": 61,
+    "checks_passed": 22,
+    "cards_done": [
+     "c16",
+     "c8",
+     "c12"
+    ],
+    "goals": [
+     {
+      "card": "c3",
+      "from_percent": 31,
+      "to_percent": 57
+     }
+    ],
+    "handoff": "Delivery plan approved. Next: prepare the order list, confirm stock and arrange collection. The customer will choose a collection window.",
+    "authors": [
+     {
+      "name": "Atlas",
+      "kind": "agent"
+     }
+    ]
+   },
+   "done": [
+    "c16",
+    "c8",
+    "c12"
+   ],
+   "next": [
+    "c5",
+    "c6",
+    "c9",
+    "c13",
+    "c17"
+   ],
+   "handoff": "Delivery plan approved. Next: prepare the order list, confirm stock and arrange collection. The customer will choose a collection window."
+  },
+  "rulings": [
+   {
+    "seq": 201,
+    "text": "Shift gaps count from the last record, not the session end.",
+    "by": {
+     "kind": "agent",
+     "name": "Atlas",
+     "session_id": "s_atlas1"
+    },
+    "card": "c7",
+    "at": "1998-10-05T00:40:00Z",
+    "reviewed": false
+   },
+   {
+    "seq": 150,
+    "text": "A goal has no checks of its own.",
+    "by": {
+     "kind": "agent",
+     "name": "Atlas",
+     "session_id": "s_atlas0"
+    },
+    "card": null,
+    "at": "1998-10-03T15:00:00Z",
+    "reviewed": true
+   }
+  ],
+  "unreadable": []
+ },
+ "card": {
+  "card": {
+   "id": "c10",
+   "title": "Per-device scope",
+   "detail": "",
+   "parent": "c2",
+   "owner": {
+    "kind": "agent",
+    "name": "Wren"
+   },
+   "session_id": "s_wren1",
+   "column": "doing",
+   "checks": [
+    {
+     "text": "a new device is paired with scope \"answer\"",
+     "person": false,
+     "passed": true,
+     "proof": "",
+     "by": {
+      "kind": "agent",
+      "name": "Wren"
+     },
+     "at": "1998-10-03T20:00:00Z"
+    },
+    {
+     "text": "\"read\" cannot answer a prompt",
+     "person": false,
+     "passed": true,
+     "proof": "",
+     "by": {
+      "kind": "agent",
+      "name": "Wren"
+     },
+     "at": "1998-10-03T21:00:00Z"
+    },
+    {
+     "text": "\"full\" can start a session",
+     "person": false,
+     "passed": true,
+     "proof": "\"full\" starts a session",
+     "by": {
+      "kind": "agent",
+      "name": "Wren"
+     },
+     "at": "1998-10-05T01:10:00Z"
+    },
+    {
+     "text": "the page shows each device's scope",
+     "person": false,
+     "passed": true,
+     "proof": "page shows scope",
+     "by": {
+      "kind": "agent",
+      "name": "Wren"
+     },
+     "at": "1998-10-05T01:42:00Z"
+    },
+    {
+     "text": "an \"answer\" device cannot change settings",
+     "person": false,
+     "passed": false,
+     "proof": "",
+     "by": null,
+     "at": null
+    },
+    {
+     "text": "scope change is recorded in the log",
+     "person": false,
+     "passed": false,
+     "proof": "",
+     "by": null,
+     "at": null
+    },
+    {
+     "text": "the pairing instructions match the controls",
+     "person": false,
+     "passed": false,
+     "proof": "",
+     "by": null,
+     "at": null
+    }
+   ],
+   "passed": 4,
+   "total": 7,
+   "border": "amber",
+   "blocks": [
+    "c9"
+   ],
+   "added_at": "1998-10-03T14:00:00Z",
+   "added_by": {
+    "kind": "agent",
+    "name": "Atlas"
+   },
+   "updated_at": "1998-10-05T01:42:00Z"
+  },
+  "goal": "c2",
+  "records": [
+   {
+    "seq": 240,
+    "ts": "1998-10-05T01:42:00Z",
+    "by": {
+     "kind": "agent",
+     "name": "Wren",
+     "session_id": "s_wren1"
+    },
+    "action": "check",
+    "card": "c10",
+    "index": 3,
+    "passed": true,
+    "proof": "page shows scope"
+   },
+   {
+    "seq": 233,
+    "ts": "1998-10-05T01:10:00Z",
+    "by": {
+     "kind": "agent",
+     "name": "Wren",
+     "session_id": "s_wren1"
+    },
+    "action": "check",
+    "card": "c10",
+    "index": 2,
+    "passed": true,
+    "proof": "\"full\" starts a session"
+   },
+   {
+    "seq": 221,
+    "ts": "1998-10-05T00:31:00Z",
+    "by": {
+     "kind": "agent",
+     "name": "Atlas",
+     "session_id": "s_atlas1"
+    },
+    "action": "assign",
+    "card": "c10",
+    "owner": {
+     "kind": "agent",
+     "name": "Wren"
+    },
+    "session_id": "s_wren1"
+   },
+   {
+    "seq": 120,
+    "ts": "1998-10-03T14:00:00Z",
+    "by": {
+     "kind": "agent",
+     "name": "Atlas",
+     "session_id": "s_atlas0"
+    },
+    "action": "add",
+    "card": "c10",
+    "title": "Per-device scope",
+    "parent": "c2",
+    "detail": "",
+    "checks": [
+     {
+      "text": "a new device is paired with scope \"answer\"",
+      "person": false
+     },
+     {
+      "text": "\"read\" cannot answer a prompt",
+      "person": false
+     },
+     {
+      "text": "\"full\" can start a session",
+      "person": false
+     },
+     {
+      "text": "the page shows each device's scope",
+      "person": false
+     },
+     {
+      "text": "an \"answer\" device cannot change settings",
+      "person": false
+     },
+     {
+      "text": "scope change is recorded in the log",
+      "person": false
+     },
+     {
+      "text": "the pairing instructions match the controls",
+      "person": false
+     }
+    ],
+    "blocks": [
+     "c9"
+    ]
+   }
+  ],
+  "asks": [
+   {
+    "seq": 236,
+    "text": "Should a paired phone see automations?",
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "by": {
+     "kind": "agent",
+     "name": "Wren",
+     "session_id": "s_wren1"
+    },
+    "at": "1998-10-05T01:20:00Z"
+   }
+  ],
+  "sessions": [
+   "s_wren1"
+  ],
+  "files": [
+   "crates/resolute/src/daemon/devices.rs",
+   "dashboard/src/components/SettingsDevices.tsx",
+   "crates/resolute/tests/device_scope_gate.rs"
+  ]
+ },
+ "shift": {
+  "shift": {
+   "start": "1998-10-04T09:00:00Z",
+   "end": "1998-10-04T18:00:00Z",
+   "by": [
+    "Atlas"
+   ],
+   "records": 61,
+   "checks_passed": 22,
+   "cards_done": [
+    "c16",
+    "c8",
+    "c12"
+   ],
+   "goals": [
+    {
+     "card": "c3",
+     "from_percent": 31,
+     "to_percent": 57
+    }
+   ],
+   "handoff": "Delivery plan approved. Next: prepare the order list, confirm stock and arrange collection. The customer will choose a collection window.",
+   "authors": [
+    {
+     "name": "Atlas",
+     "kind": "agent"
+    }
+   ]
+  },
+  "records": [
+   {
+    "seq": 190,
+    "ts": "1998-10-04T18:00:00Z",
+    "by": {
+     "kind": "agent",
+     "name": "Atlas",
+     "session_id": "s_atlas0"
+    },
+    "action": "note",
+    "card": null,
+    "text": "Delivery plan approved. Next: prepare the order list, confirm stock and arrange collection. The customer will choose a collection window.",
+    "kind": "handoff",
+    "options": [],
+    "to": null,
+    "answers": null
+   },
+   {
+    "seq": 188,
+    "ts": "1998-10-04T17:30:00Z",
+    "by": {
+     "kind": "agent",
+     "name": "Atlas",
+     "session_id": "s_atlas0"
+    },
+    "action": "note",
+    "card": "c11",
+    "text": "should agent update return an agent to the state it was in?",
+    "kind": "ask",
+    "options": [
+     "Keep its state",
+     "Start it fresh"
+    ],
+    "to": "Owner",
+    "answers": null
+   },
+   {
+    "seq": 170,
+    "ts": "1998-10-04T15:10:00Z",
+    "by": {
+     "kind": "agent",
+     "name": "Atlas",
+     "session_id": "s_atlas0"
+    },
+    "action": "check",
+    "card": "c16",
+    "index": 6,
+    "passed": true,
+    "proof": "config check names unused settings"
+   }
+  ],
+  "cards": [
+   {
+    "id": "c8",
+    "title": "Delivery plan approved",
+    "detail": "",
+    "parent": "c1",
+    "owner": {
+     "kind": "person",
+     "name": "Owner"
+    },
+    "session_id": null,
+    "column": "done",
+    "checks": [
+     {
+      "text": "check 1",
+      "person": false,
+      "passed": true,
+      "proof": "",
+      "by": {
+       "kind": "person",
+       "name": "Owner"
+      },
+      "at": "1998-10-04T12:00:00Z"
+     },
+     {
+      "text": "check 2",
+      "person": false,
+      "passed": true,
+      "proof": "",
+      "by": {
+       "kind": "person",
+       "name": "Owner"
+      },
+      "at": "1998-10-04T12:00:00Z"
+     },
+     {
+      "text": "check 3",
+      "person": false,
+      "passed": true,
+      "proof": "",
+      "by": {
+       "kind": "person",
+       "name": "Owner"
+      },
+      "at": "1998-10-04T12:00:00Z"
+     }
+    ],
+    "passed": 3,
+    "total": 3,
+    "border": null,
+    "blocks": [],
+    "added_at": "1998-10-03T14:00:00Z",
+    "added_by": {
+     "kind": "agent",
+     "name": "Atlas"
+    },
+    "updated_at": "1998-10-05T01:42:00Z"
+   },
+   {
+    "id": "c12",
+    "title": "Devices pair once",
+    "detail": "",
+    "parent": "c2",
+    "owner": {
+     "kind": "agent",
+     "name": "Atlas"
+    },
+    "session_id": null,
+    "column": "done",
+    "checks": [
+     {
+      "text": "check 1",
+      "person": false,
+      "passed": true,
+      "proof": "",
+      "by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "at": "1998-10-04T12:00:00Z"
+     },
+     {
+      "text": "check 2",
+      "person": false,
+      "passed": true,
+      "proof": "",
+      "by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "at": "1998-10-04T12:00:00Z"
+     },
+     {
+      "text": "check 3",
+      "person": false,
+      "passed": true,
+      "proof": "",
+      "by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "at": "1998-10-04T12:00:00Z"
+     },
+     {
+      "text": "check 4",
+      "person": false,
+      "passed": true,
+      "proof": "",
+      "by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "at": "1998-10-04T12:00:00Z"
+     },
+     {
+      "text": "check 5",
+      "person": false,
+      "passed": true,
+      "proof": "",
+      "by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "at": "1998-10-04T12:00:00Z"
+     },
+     {
+      "text": "check 6",
+      "person": false,
+      "passed": true,
+      "proof": "",
+      "by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "at": "1998-10-04T12:00:00Z"
+     },
+     {
+      "text": "check 7",
+      "person": false,
+      "passed": true,
+      "proof": "",
+      "by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "at": "1998-10-04T12:00:00Z"
+     },
+     {
+      "text": "check 8",
+      "person": false,
+      "passed": true,
+      "proof": "",
+      "by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "at": "1998-10-04T12:00:00Z"
+     },
+     {
+      "text": "check 9",
+      "person": false,
+      "passed": true,
+      "proof": "",
+      "by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "at": "1998-10-04T12:00:00Z"
+     }
+    ],
+    "passed": 9,
+    "total": 9,
+    "border": null,
+    "blocks": [],
+    "added_at": "1998-10-03T14:00:00Z",
+    "added_by": {
+     "kind": "agent",
+     "name": "Atlas"
+    },
+    "updated_at": "1998-10-05T01:42:00Z"
+   },
+   {
+    "id": "c15",
+    "title": "Manifest refusals",
+    "detail": "",
+    "parent": "c3",
+    "owner": {
+     "kind": "agent",
+     "name": "Atlas"
+    },
+    "session_id": null,
+    "column": "waiting",
+    "checks": [
+     {
+      "text": "check 1",
+      "person": false,
+      "passed": true,
+      "proof": "",
+      "by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "at": "1998-10-04T12:00:00Z"
+     },
+     {
+      "text": "check 2",
+      "person": false,
+      "passed": true,
+      "proof": "",
+      "by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "at": "1998-10-04T12:00:00Z"
+     },
+     {
+      "text": "check 3",
+      "person": false,
+      "passed": true,
+      "proof": "",
+      "by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "at": "1998-10-04T12:00:00Z"
+     },
+     {
+      "text": "check 4",
+      "person": false,
+      "passed": true,
+      "proof": "",
+      "by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "at": "1998-10-04T12:00:00Z"
+     },
+     {
+      "text": "check 5",
+      "person": false,
+      "passed": true,
+      "proof": "",
+      "by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "at": "1998-10-04T12:00:00Z"
+     },
+     {
+      "text": "check 6",
+      "person": false,
+      "passed": true,
+      "proof": "",
+      "by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "at": "1998-10-04T12:00:00Z"
+     },
+     {
+      "text": "Owner accepts the change",
+      "person": true,
+      "passed": false,
+      "proof": "",
+      "by": null,
+      "at": null
+     }
+    ],
+    "passed": 6,
+    "total": 7,
+    "border": "sage",
+    "blocks": [],
+    "added_at": "1998-10-03T14:00:00Z",
+    "added_by": {
+     "kind": "agent",
+     "name": "Atlas"
+    },
+    "updated_at": "1998-10-05T01:42:00Z"
+   },
+   {
+    "id": "c16",
+    "title": "Config check covers all",
+    "detail": "",
+    "parent": "c3",
+    "owner": {
+     "kind": "agent",
+     "name": "Atlas"
+    },
+    "session_id": null,
+    "column": "done",
+    "checks": [
+     {
+      "text": "check 1",
+      "person": false,
+      "passed": true,
+      "proof": "",
+      "by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "at": "1998-10-04T12:00:00Z"
+     },
+     {
+      "text": "check 2",
+      "person": false,
+      "passed": true,
+      "proof": "",
+      "by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "at": "1998-10-04T12:00:00Z"
+     },
+     {
+      "text": "check 3",
+      "person": false,
+      "passed": true,
+      "proof": "",
+      "by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "at": "1998-10-04T12:00:00Z"
+     },
+     {
+      "text": "check 4",
+      "person": false,
+      "passed": true,
+      "proof": "",
+      "by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "at": "1998-10-04T12:00:00Z"
+     },
+     {
+      "text": "check 5",
+      "person": false,
+      "passed": true,
+      "proof": "",
+      "by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "at": "1998-10-04T12:00:00Z"
+     },
+     {
+      "text": "check 6",
+      "person": false,
+      "passed": true,
+      "proof": "",
+      "by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "at": "1998-10-04T12:00:00Z"
+     },
+     {
+      "text": "check 7",
+      "person": false,
+      "passed": true,
+      "proof": "",
+      "by": {
+       "kind": "agent",
+       "name": "Atlas"
+      },
+      "at": "1998-10-04T12:00:00Z"
+     }
+    ],
+    "passed": 7,
+    "total": 7,
+    "border": null,
+    "blocks": [],
+    "added_at": "1998-10-03T14:00:00Z",
+    "added_by": {
+     "kind": "agent",
+     "name": "Atlas"
+    },
+    "updated_at": "1998-10-05T01:42:00Z"
+   }
+  ]
+ },
+ "log": {
+  "records": [
+   {
+    "seq": 260,
+    "ts": "1998-10-05T01:58:00Z",
+    "by": {
+     "kind": "agent",
+     "name": "Kestrel",
+     "session_id": "s_kestrel1"
+    },
+    "action": "check",
+    "card": "c14",
+    "index": 0,
+    "passed": true,
+    "proof": "two clients at once"
+   },
+   {
+    "seq": 258,
+    "ts": "1998-10-05T01:54:00Z",
+    "by": {
+     "kind": "daemon",
+     "name": "Resolute"
+    },
+    "action": "note",
+    "card": null,
+    "text": "The coordinator ended without a handoff; this one is written from the log.",
+    "kind": "handoff",
+    "options": [],
+    "to": null,
+    "answers": null
+   },
+   {
+    "seq": 257,
+    "ts": "1998-10-05T01:53:00Z",
+    "by": {
+     "kind": "person",
+     "name": "Owner"
+    },
+    "action": "note",
+    "card": "c11",
+    "text": "Keep its state",
+    "kind": "note",
+    "options": [],
+    "to": null,
+    "answers": 188
+   },
+   {
+    "seq": 255,
+    "ts": "1998-10-05T01:51:00Z",
+    "by": {
+     "kind": "person",
+     "name": "Owner"
+    },
+    "action": "note",
+    "card": null,
+    "text": "Take the backlog first",
+    "kind": "note",
+    "options": [],
+    "to": null,
+    "answers": null
+   },
+   {
+    "seq": 250,
+    "ts": "1998-10-05T01:45:00Z",
+    "by": {
+     "kind": "person",
+     "name": "Owner"
+    },
+    "action": "note",
+    "card": "c21",
+    "text": "Not for launch",
+    "kind": "drop",
+    "options": [],
+    "to": null,
+    "answers": null
+   },
+   {
+    "seq": 240,
+    "ts": "1998-10-05T01:42:00Z",
+    "by": {
+     "kind": "agent",
+     "name": "Wren",
+     "session_id": "s_wren1"
+    },
+    "action": "check",
+    "card": "c10",
+    "index": 3,
+    "passed": true,
+    "proof": "page shows scope"
+   },
+   {
+    "seq": 233,
+    "ts": "1998-10-05T01:10:00Z",
+    "by": {
+     "kind": "agent",
+     "name": "Wren",
+     "session_id": "s_wren1"
+    },
+    "action": "check",
+    "card": "c10",
+    "index": 2,
+    "passed": true,
+    "proof": "\"full\" starts a session"
+   },
+   {
+    "seq": 221,
+    "ts": "1998-10-05T00:31:00Z",
+    "by": {
+     "kind": "agent",
+     "name": "Atlas",
+     "session_id": "s_atlas1"
+    },
+    "action": "assign",
+    "card": "c10",
+    "owner": {
+     "kind": "agent",
+     "name": "Wren"
+    },
+    "session_id": "s_wren1"
+   },
+   {
+    "seq": 190,
+    "ts": "1998-10-04T18:00:00Z",
+    "by": {
+     "kind": "agent",
+     "name": "Atlas",
+     "session_id": "s_atlas0"
+    },
+    "action": "note",
+    "card": null,
+    "text": "Delivery plan approved. Next: prepare the order list, confirm stock and arrange collection. The customer will choose a collection window.",
+    "kind": "handoff",
+    "options": [],
+    "to": null,
+    "answers": null
+   },
+   {
+    "seq": 188,
+    "ts": "1998-10-04T17:30:00Z",
+    "by": {
+     "kind": "agent",
+     "name": "Atlas",
+     "session_id": "s_atlas0"
+    },
+    "action": "note",
+    "card": "c11",
+    "text": "should agent update return an agent to the state it was in?",
+    "kind": "ask",
+    "options": [
+     "Keep its state",
+     "Start it fresh"
+    ],
+    "to": "Owner",
+    "answers": null
+   },
+   {
+    "seq": 170,
+    "ts": "1998-10-04T15:10:00Z",
+    "by": {
+     "kind": "agent",
+     "name": "Atlas",
+     "session_id": "s_atlas0"
+    },
+    "action": "check",
+    "card": "c16",
+    "index": 6,
+    "passed": true,
+    "proof": "config check names unused settings"
+   },
+   {
+    "seq": 120,
+    "ts": "1998-10-03T14:00:00Z",
+    "by": {
+     "kind": "agent",
+     "name": "Atlas",
+     "session_id": "s_atlas0"
+    },
+    "action": "add",
+    "card": "c10",
+    "title": "Per-device scope",
+    "parent": "c2",
+    "detail": "",
+    "checks": [
+     {
+      "text": "a new device is paired with scope \"answer\"",
+      "person": false
+     },
+     {
+      "text": "\"read\" cannot answer a prompt",
+      "person": false
+     },
+     {
+      "text": "\"full\" can start a session",
+      "person": false
+     },
+     {
+      "text": "the page shows each device's scope",
+      "person": false
+     },
+     {
+      "text": "an \"answer\" device cannot change settings",
+      "person": false
+     },
+     {
+      "text": "scope change is recorded in the log",
+      "person": false
+     },
+     {
+      "text": "the pairing instructions match the controls",
+      "person": false
+     }
+    ],
+    "blocks": [
+     "c9"
+    ]
+   }
+  ],
+  "more": true,
+  "unreadable": 0
+ }
+}

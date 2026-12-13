@@ -1,0 +1,1672 @@
+[
+  [
+    "src/security/private_egress.rs",
+    "file.by_ref().take(MAX_CONFIG_BYTES + 1).read_to_string(&mut text)",
+    "operator_ssh_config reads an opened regular file with a 128 KiB cap and rejects the extra byte"
+  ],
+  [
+    "src/daemon/conn.rs",
+    "if std::fs::File::open(format!(\"/proc/{pid}/environ\")).and_then(|file| file.take(A_CLIENTS_ENVIRONMENT_IS_READ_TO).read_to_end(&mut environment)).is_err() { return (false, false); }",
+    "where_the_client_runs: the kernel owns the terminal client's environment record; it is read to a 256 KiB bound only to tell an ssh terminal from a local one"
+  ],
+  [
+    "src/agents/bus.rs",
+    "let body = match crate::storage::atomic::read_regular_text(&path) {",
+    "load: the daemon owns the message spool and reconstructs queued messages from the complete stream"
+  ],
+  [
+    "src/agents/index.rs",
+    "let stat = std::fs::read_to_string(format!(\"/proc/{pid}/stat\")).ok()?;",
+    "started_ticks: the kernel owns the process stat record and supplies a finite process identity document"
+  ],
+  [
+    "src/agents/origin.rs",
+    "match crate::storage::atomic::read_regular_text(&path) {",
+    "of_session: the daemon owns the session origin sidecar and its held-origin record"
+  ],
+  [
+    "src/agents/origin.rs",
+    "match crate::storage::atomic::read_regular_text(&path) {",
+    "hold: the daemon owns the session origin sidecar and its held-origin record"
+  ],
+  [
+    "src/agents/team.rs",
+    "let body = match crate::storage::atomic::read_regular_text(&file) {",
+    "teams_on_disk: the local owner installed the team manifest and its complete membership is needed for discovery"
+  ],
+  [
+    "src/agents/uninstall.rs",
+    "file.by_ref().take(MOST_INTENT_BYTES + 1).read_to_end(&mut bytes).map_err(|why| why.to_string())?;",
+    "read_uninstall_intent: the uninstall intent is capped by take(MOST_INTENT_BYTES + 1)"
+  ],
+  [
+    "src/agents/wake.rs",
+    "match crate::storage::atomic::read_regular(&path) {",
+    "session_depth: the daemon owns the session origin record used to preserve wake ancestry"
+  ],
+  [
+    "src/backup/mod.rs",
+    "std::io::Read::read_to_string(&mut std::io::Read::take(&file, 32), &mut started).ok()?;",
+    "backup_in_progress: the backup lock marker is written by this process and read through Read::take(&file, 32)"
+  ],
+  [
+    "src/backup/mod.rs",
+    "std::io::Read::read_to_end(&mut file, &mut key).map_err(|e| e.to_string())?;",
+    "backup_machine_master_checked: the local daemon owns the machine key, backup registry and password verifier; member reads have take(most + 1)"
+  ],
+  [
+    "src/backup/mod.rs",
+    "file.take(most.saturating_add(1)).read_to_end(&mut bytes).map_err(|err| err.to_string())?;",
+    "backup_read_private: the local daemon owns the machine key, backup registry and password verifier; member reads have take(most + 1)"
+  ],
+  [
+    "src/backup/mod.rs",
+    "match crate::storage::atomic::read_regular(&path) {",
+    "backup_registered_folders: the local daemon owns the machine key, backup registry and password verifier; member reads have take(most + 1)"
+  ],
+  [
+    "src/backup/mod.rs",
+    "let verifier = match crate::storage::atomic::read_regular(crate::daemon::credentials::password_path(home)) {",
+    "password_change_uses_new: the local daemon owns the machine key, backup registry and password verifier; member reads have take(most + 1)"
+  ],
+  [
+    "src/chronicle/export.rs",
+    "crate::storage::atomic::open_regular_file(&path, false)?.take(cap.saturating_add(1)).read_to_end(&mut bytes)?;",
+    "Payload read is bounded by the smaller of the individual ceiling and remaining total budget plus one detection byte; excess is not carried."
+  ],
+  [
+    "src/cli/agent.rs",
+    "let why = std::fs::read_to_string(home.join(\"daemon-start.log\")).unwrap_or_default();",
+    "ensure_daemon: the agent reads locally owned session, startup, metric and memory records for the operator; the startup log and chosen draft files belong to that operation"
+  ],
+  [
+    "src/cli/agent.rs",
+    ".and_then(|mut file| crate::storage::atomic::read_record_bytes(&mut file, &history));",
+    "the reporting tool appends project metric history; this repository-controlled file is opened beneath the project without links or pipes and both metadata and consumed bytes are held to the record budget"
+  ],
+  [
+    "src/cli/audit_cmd.rs",
+    "let text = match std::fs::read_to_string(&path) {",
+    "run: the audit log is written by the daemon and this local command reads its stored record stream"
+  ],
+  [
+    "src/cli/backup_cmd.rs",
+    "let text = crate::storage::atomic::read_regular_text(layout.config()).unwrap_or_default();",
+    "stores_not_resolved: the local operator owns the backup data root and its configuration; complete text is needed for credential verification, sanitizing configuration or comparing restore endpoints, after a descriptor regular-file check"
+  ],
+  [
+    "src/daemon/platforms.rs",
+    "let bytes = match crate::storage::atomic::read_regular(&path) {",
+    "question_answer_for_session: the small record of who asked a parked chat question, written by this daemon into the session's own folder, after a descriptor regular-file check"
+  ],
+  [
+    "src/daemon/platform_pairing.rs",
+    "let text = match crate::storage::atomic::read_regular_text(Layout::at(home).config()) {",
+    "config_for_backup: the operator's own configuration, read whole under the pairing lock so the chats pairing added can be left out of a backup or export, after a descriptor regular-file check"
+  ],
+  [
+    "src/daemon/platform_pairing.rs",
+    "crate::storage::atomic::open_regular_file(path, true)?.read_to_string(&mut text)?;",
+    "read_private_text: the daemon's own private pairing record (mode 0600, written atomically by this module), opened as a regular file without following a link"
+  ],
+  [
+    "src/cli/backup_cmd.rs",
+    "_ => match crate::storage::atomic::read_regular_text(layout.root().join(relative)) {",
+    "files_still_carrying_a_credential: the local operator owns the backup data root and its configuration; complete text is needed for credential verification, sanitizing configuration or comparing restore endpoints, after a descriptor regular-file check"
+  ],
+  [
+    "src/cli/backup_cmd.rs",
+    "let own_endpoint = crate::storage::atomic::read_regular_text(Layout::at(home.clone()).root().join(\"config.toml\"))",
+    "import_checked: the local operator owns the backup data root and its configuration; complete text is needed for credential verification, sanitizing configuration or comparing restore endpoints, after a descriptor regular-file check"
+  ],
+  [
+    "src/cli/backup_cmd.rs",
+    "let mut stream = serde_json::Deserializer::from_reader(reader.by_ref());",
+    "the operator selects the local backup input, whose writer may be external; the credential scan streams JSON strings through the fixed-capacity backup reader rather than loading the document whole"
+  ],
+  [
+    "src/cli/backup_cmd.rs",
+    "(&file).take(SCAN_WHOLE_UP_TO + 1).read_to_end(&mut body).map_err(|err| err.to_string())?;",
+    "walk_for_backup: the source data root is operator-owned and the command needs its configuration and credential records to decide what is safe to export; content scanning uses SCAN_WHOLE_UP_TO"
+  ],
+  [
+    "src/cli/backup_cmd.rs",
+    "std::io::Read::read_to_end(&mut std::io::Read::take(file, archive::KEPT_FOR_REVIEW_LIMIT + 1), &mut bytes).map_err(|err| err.to_string())?;",
+    "restored_text: a restored file opened through the regular-file opener and held to the review limit plus one byte"
+  ],
+  [
+    "src/cli/cabinet_cmd.rs",
+    "crate::storage::atomic::open_regular_file(path, false)?.take(limit as u64).read_to_end(&mut buffer)?;",
+    "read_peek: the preview reader takes at most the explicit preview limit"
+  ],
+  [
+    "src/cli/catalog_cmd.rs",
+    "let _ = std::io::Read::read_to_end(&mut stderr, &mut said);",
+    "run_case: the pipe belongs to the child this command spawned and is drained after the child exits"
+  ],
+  [
+    "src/cli/config_cmd.rs",
+    "let document = crate::storage::atomic::read_regular_text(config_path).ok()?.parse::<toml_edit::DocumentMut>().ok()?;",
+    "held_in_the_file: the operator-owned configuration document is read whole to distinguish explicit settings from defaults"
+  ],
+  [
+    "src/cli/contribution_cmd.rs",
+    "let text = crate::storage::atomic::read_regular_text(path.join(crate::contribution::FILE)).ok()?;",
+    "dropped_in: the operator is inspecting or installing the local contribution directory; its manifest is read as one document"
+  ],
+  [
+    "src/cli/contribution_cmd.rs",
+    "let text = match crate::storage::atomic::read_regular_text(&file) {",
+    "declaring: the operator is inspecting or installing the local contribution directory; its manifest is read as one document"
+  ],
+  [
+    "src/cli/contribution_cmd.rs",
+    "&& let Ok(text) = crate::storage::atomic::read_regular_text(at.join(crate::contribution::FILE))",
+    "perform_install_into: the operator is inspecting or installing the local contribution directory; its manifest is read as one document"
+  ],
+  [
+    "src/cli/doctor.rs",
+    "let text = match std::fs::read_to_string(&unit) {",
+    "service_unit_under: the service unit and OS description are host-managed; the memory index, classifier cache and daemon log are local program-owned diagnostic records"
+  ],
+  [
+    "src/cli/doctor.rs",
+    "match std::fs::read_to_string(&path) {",
+    "service_unit_in_search: the service unit and its drop-ins are host-managed systemd files the operator owns; doctor reads them to report, never to act"
+  ],
+  [
+    "src/cli/doctor.rs",
+    "let mut files = match std::fs::read_to_string(&unit) {",
+    "dashboard_across_restarts_in_search: the service unit and its drop-ins are host-managed systemd files the operator owns; doctor reads them to report, never to act"
+  ],
+  [
+    "src/cli/doctor.rs",
+    "match std::fs::read_to_string(&path) {",
+    "dashboard_across_restarts_in_search: the service unit and its drop-ins are host-managed systemd files the operator owns; doctor reads them to report, never to act"
+  ],
+  [
+    "src/cli/doctor.rs",
+    "match std::fs::read_to_string(&path) {",
+    "memory_index: the service unit and OS description are host-managed; the memory index, classifier cache and daemon log are local program-owned diagnostic records"
+  ],
+  [
+    "src/cli/doctor.rs",
+    "match std::fs::read_to_string(&path) {",
+    "the_classifier_cache: the service unit and OS description are host-managed; the memory index, classifier cache and daemon log are local program-owned diagnostic records"
+  ],
+  [
+    "src/cli/doctor.rs",
+    "std::fs::read_to_string(\"/etc/os-release\")",
+    "os_description: the service unit and OS description are host-managed; the memory index, classifier cache and daemon log are local program-owned diagnostic records"
+  ],
+  [
+    "src/cli/doctor.rs",
+    "let Ok(body) = std::fs::read_to_string(layout.daemon_log()) else {",
+    "log_tail: the service unit and OS description are host-managed; the memory index, classifier cache and daemon log are local program-owned diagnostic records"
+  ],
+  [
+    "src/cli/grants_cmd.rs",
+    "let text = match crate::storage::atomic::read_regular_text(layout.config()) {",
+    "standing_in_user_config: the operator configuration and daemon-owned session event stream are the authoritative complete grant records"
+  ],
+  [
+    "src/cli/grants_cmd.rs",
+    "let text = match crate::storage::atomic::read_regular_text(&events) {",
+    "granted_in_session: the operator configuration and daemon-owned session event stream are the authoritative complete grant records"
+  ],
+  [
+    "src/cli/models.rs",
+    "let described = crate::storage::atomic::read_regular_text(config_path)",
+    "a_model_this_machine_has: the operator-requested model configuration or installed agent manifest is read whole for discovery or a preserving edit"
+  ],
+  [
+    "src/cli/models.rs",
+    "let body = crate::storage::atomic::read_regular_text(&path)",
+    "set_manifest_window: the operator-requested model configuration or installed agent manifest is read whole for discovery or a preserving edit"
+  ],
+  [
+    "src/cli/models.rs",
+    "let body = match crate::storage::atomic::read_regular_text(&path) {",
+    "set_tier: the operator-requested model configuration or installed agent manifest is read whole for discovery or a preserving edit"
+  ],
+  [
+    "src/cli/package_cmd.rs",
+    "let bytes = std::fs::read(root.join(path)).map_err(|err| format!(\"{path}: {err}\"))?;",
+    "hash_all: the operator explicitly packages this local source tree; complete chosen members are needed for package hashes and its manifest"
+  ],
+  [
+    "src/cli/package_cmd.rs",
+    "let manifest = std::fs::read_to_string(&manifest_path).map_err(|err| {",
+    "package: the operator explicitly packages this local source tree; complete chosen members are needed for package hashes and its manifest"
+  ],
+  [
+    "src/cli/plugins_cmd.rs",
+    "match std::io::Read::read_to_end(&mut std::io::Read::take(&mut file, BYTES_COMPARED + 1), &mut bytes) {",
+    "mark_of: the local installed or unpacked package belongs to the installation being inspected; the read is bounded to BYTES_COMPARED + 1 bytes through the held folder"
+  ],
+  [
+    "src/cli/plugins_cmd.rs",
+    "let manifest = crate::storage::atomic::read_regular_text(dir.join(crate::contribution::FILE)).ok()?;",
+    "signing_key_of: the local installed or unpacked package belongs to the installation being inspected; whole manifests and marks determine package identity"
+  ],
+  [
+    "src/cli/plugins_cmd.rs",
+    "let body = match crate::storage::atomic::read_regular_text(&manifest_path) {",
+    "install_unpacked: the local installed or unpacked package belongs to the installation being inspected; whole manifests and marks determine package identity"
+  ],
+  [
+    "src/cli/prompt_cmd.rs",
+    "let body = match std::fs::read_to_string(draft.path()) {",
+    "resolve_body: the prompt draft is the temporary file this command created for the operator editor"
+  ],
+  [
+    "src/cli/promptdrawer.rs",
+    "Ok(status) if status.success() => Some(std::fs::read_to_string(draft.path())?),",
+    "edit: the draft is the temporary document this command created and handed to the operator editor"
+  ],
+  [
+    "src/cli/quiet.rs",
+    "let _ = self.kept.read_to_string(&mut said);",
+    "restore_output: the output spool is a temporary file created by this command and replayed when it restores output"
+  ],
+  [
+    "src/cli/sessions_cmd.rs",
+    "let body = match crate::storage::atomic::read_regular(&path) {",
+    "log: the selected session log is daemon-owned and the operator explicitly requested its complete log"
+  ],
+  [
+    "src/cli/settings.rs",
+    "let declared = match std::fs::read_to_string(&manifest) {",
+    "say_what_it_declared: the installed contribution manifest supplies the complete declaration the operator asked to inspect"
+  ],
+  [
+    "src/cli/team_cmd.rs",
+    "let body = match std::fs::read_to_string(&path) {",
+    "latest_memory_format_warning: the migration notice and event stream are written by the daemon and consumed as whole records for warnings and task reconstruction"
+  ],
+  [
+    "src/cli/team_cmd.rs",
+    "let body = match std::fs::read_to_string(&path) {",
+    "task_events_with_mode: the migration notice and event stream are written by the daemon and consumed as whole records for warnings and task reconstruction"
+  ],
+  [
+    "src/cli/team_cmd.rs",
+    ".and_then(|mut file| crate::storage::atomic::read_record_bytes(&mut file, &path)) {",
+    "Metric history is bounded to the record budget; reads walk beneath the project, and repair holds ReportDirectory before reading and keeps that descriptor for the later lock, aside and replacement."
+  ],
+  [
+    "src/cli/ui/paste.rs",
+    "match placeholder_path(placeholder).filter(|path| held.iter().any(|kept| &kept.path == path)).and_then(|p| std::fs::read_to_string(p).ok()) {",
+    "expand: only a paste this screen collapsed and still holds is read back, a private temporary file the terminal wrote for its own input"
+  ],
+  [
+    "src/cli/usage_cmd.rs",
+    "let text = match crate::storage::atomic::read_regular_text(layout.session_events(session_id)) {",
+    "mcp_spend: the daemon-owned session event stream supplies all usage records for the requested session"
+  ],
+  [
+    "src/cli/version_cmd.rs",
+    "let signature_text = match std::fs::read_to_string(signature) {",
+    "verify_binary_saying_why: the installed binary and detached signature are operator-owned installation artifacts; signature verification needs the complete signed bytes"
+  ],
+  [
+    "src/cli/version_cmd.rs",
+    "let verified = std::fs::read(exe).map_err(|why| format!(\"Reading {} failed: {why}.\", exe.display())).and_then(|bytes| signing::verified_key(key, &signature_text, &bytes));",
+    "verify_binary_saying_why: the installed binary and detached signature are operator-owned installation artifacts; signature verification needs the complete signed bytes"
+  ],
+  [
+    "src/config/edit.rs",
+    "let text = match crate::storage::atomic::read_regular_text(path) {",
+    "open: the operator-owned configuration and secret documents are read whole for formatting-preserving edits, comparison and rollback"
+  ],
+  [
+    "src/config/edit.rs",
+    "crate::storage::atomic::read_regular_text(path)",
+    "rendered_below_a_comment_only_file: the operator-owned configuration and secret documents are read whole for formatting-preserving edits, comparison and rollback"
+  ],
+  [
+    "src/config/edit.rs",
+    "file.take(crate::config::load::CONFIG_FILE_MOST + 1).read_to_string(&mut text).map_err(|err| fail(format!(\"the project configuration could not be read: {err}\")))?;",
+    "the repository supplies project config.toml; this edit holds a no-follow regular descriptor and reads at most CONFIG_FILE_MOST plus one byte, refusing oversized input before parsing or replacement"
+  ],
+  [
+    "src/config/load.rs",
+    "let text = match crate::storage::atomic::read_regular_text(&path) {",
+    "system_data_root_in: the system and operator configuration locations are owner-managed bootstrap documents; ordinary config_text reads have CONFIG_FILE_MOST"
+  ],
+  [
+    "src/config/load.rs",
+    "let text = match crate::storage::atomic::read_regular_text(&path) {",
+    "load_store_locations: the system and operator configuration locations are owner-managed bootstrap documents; ordinary config_text reads have CONFIG_FILE_MOST"
+  ],
+  [
+    "src/config/load.rs",
+    "file.take(CONFIG_FILE_MOST + 1).read_to_end(&mut bytes)?;",
+    "config_text: the system and operator configuration locations are owner-managed bootstrap documents; ordinary config_text reads have CONFIG_FILE_MOST"
+  ],
+  [
+    "src/config/load.rs",
+    "let bytes = match crate::storage::atomic::read_regular(&path) {",
+    "load_mail_layer: the system and operator configuration locations are owner-managed bootstrap documents; ordinary config_text reads have CONFIG_FILE_MOST"
+  ],
+  [
+    "src/sandbox/catastrophic.rs",
+    "HOMES.get_or_init(|| std::fs::read_to_string(\"/etc/passwd\").map(|accounts| homes_in(&accounts)).unwrap_or_default())",
+    "homes_of_accounts_that_log_in: the system owns the account list; it is read once per process and only its home fields are kept"
+  ],
+  [
+    "src/sandbox/catastrophic.rs",
+    "match file.take(A_LOGIN_PROFILE_IS_READ_TO + 1).read_to_end(&mut text) {",
+    "profiles_name_cdpath: each login profile, and each file one sources, is read to at most A_LOGIN_PROFILE_IS_READ_TO bytes by take(A_LOGIN_PROFILE_IS_READ_TO + 1); a longer one counts as naming CDPATH, and at most LOGIN_PROFILES_READ_AT_MOST files are read"
+  ],
+  [
+    "src/tools/paths.rs",
+    "std::io::Read::read_to_end(&mut std::io::Read::take(file, GITFILE_CEILING), &mut first).ok()?;",
+    "bounded: a project's .git file is opened as a regular file without following links and read through a 4 KiB take; only its first gitdir line is used"
+  ],
+  [
+    "src/context/cabinet.rs",
+    "match crate::storage::atomic::read_regular_text(&path) {",
+    "notice_state: the daemon owns the cabinet notice, tally and content-addressed copies whose entire bytes are compared"
+  ],
+  [
+    "src/context/cabinet.rs",
+    "} else if crate::events::log::sha256_hex(&atomic::read_regular(&cabinet_copy).map_err(|err| unreadable_copy(&cabinet_copy, err))?) != hash {",
+    "file: the daemon owns the cabinet notice, tally and content-addressed copies whose entire bytes are compared"
+  ],
+  [
+    "src/context/cabinet.rs",
+    "match atomic::read_regular(session_copy) {",
+    "Regular session references are compared; unreadable regular references are relinked, while non-regular nodes are refused."
+  ],
+  [
+    "src/context/cabinet.rs",
+    "let text = crate::storage::atomic::read_regular_text(self.tally_path()).ok()?;",
+    "stored_tally: the daemon owns the cabinet notice, tally and content-addressed copies whose entire bytes are compared"
+  ],
+  [
+    "src/context/cabinet_notice.rs",
+    "let text = match crate::storage::atomic::read_regular_text(&self.path) {",
+    "samples: the daemon owns the notice sample log being summarized for the session"
+  ],
+  [
+    "src/context/review.rs",
+    "let body = std::fs::read(entry.path()).map_err(|err| could_not_read(&entry.path(), err))?;",
+    "containing: the session owns the staged review capture and reads the full body to reconstruct its review"
+  ],
+  [
+    "src/contribution/approval.rs",
+    "match crate::storage::atomic::read_regular_text(&at) {",
+    "read: the local owner owns the saved contribution approval document and consumes it whole"
+  ],
+  [
+    "src/daemon/automate.rs",
+    "let held = std::fs::read_to_string(&run.result_path).is_ok_and(|copy| copy.contains(\"\\n## Result\\n\"));",
+    "deliver_held_automations: the automation owns the saved result document and reads it whole for delivery and idempotent updates"
+  ],
+  [
+    "src/daemon/automate.rs",
+    "let held = crate::storage::atomic::read_regular_text(path).map_err(|err| err.to_string())?;",
+    "keep_the_result: the automation owns the saved result document and reads it whole for delivery and idempotent updates"
+  ],
+  [
+    "src/daemon/canaries.rs",
+    "if file.take(MOST_REPORT_BYTES_READ).read_to_end(&mut held).is_err() {",
+    "recent_reports: the report reader is capped by take(MOST_REPORT_BYTES_READ)"
+  ],
+  [
+    "src/daemon/device_record.rs",
+    "std::io::Read::read_to_string(&mut file, &mut text).map_err(|err| err.to_string())?;",
+    "age_out: the daemon owns the device event stream and reads it whole to retain records newer than its retention cutoff"
+  ],
+  [
+    "src/daemon/device_record.rs",
+    "let previous = match open_record(&cursor_path).and_then(|mut file| { let mut text=String::new(); file.read_to_string(&mut text)?; Ok(text) }) {",
+    "append_an_entry_checked: the daemon owns the locked device cursor document and reads it whole before advancing it"
+  ],
+  [
+    "src/daemon/mail_config.rs",
+    "let bytes = match crate::storage::atomic::read_regular(path) {",
+    "read_mail_document: the operator owns the mail configuration and reads its complete structured document"
+  ],
+  [
+    "src/daemon/marks.rs",
+    "let text = match crate::storage::atomic::read_regular_text(&path) {",
+    "load: the daemon owns the session mark registry and consumes its complete JSON document"
+  ],
+  [
+    "src/daemon/mod.rs",
+    "let memory = std::fs::read_to_string(\"/proc/self/status\")",
+    "diagnostic_dump: the kernel owns process memory status and the daemon owns the session metadata checked at startup"
+  ],
+  [
+    "src/daemon/mod.rs",
+    "if let Ok(raw) = std::fs::read_to_string(layout.session_meta(&id))",
+    "sessions_held_out: the kernel owns process memory status and the daemon owns the session metadata checked at startup"
+  ],
+  [
+    "src/daemon/pidfile.rs",
+    "let text = match std::fs::read_to_string(path) {",
+    "daemon_at: the daemon owns its PID record and the kernel owns the process identity and command-line records"
+  ],
+  [
+    "src/daemon/pidfile.rs",
+    "Ok(_) if std::fs::read(format!(\"/proc/{pid}/cmdline\")).is_ok() => Daemon::NotRunning,",
+    "daemon_at: the daemon owns its PID record and the kernel owns the process identity and command-line records"
+  ],
+  [
+    "src/daemon/pidfile.rs",
+    "let text = std::fs::read_to_string(path).ok()?;",
+    "read_live_pid: the daemon owns its PID record and the kernel owns the process identity and command-line records"
+  ],
+  [
+    "src/daemon/pidfile.rs",
+    "let running = std::fs::read_to_string(format!(\"/proc/{pid}/stat\"))",
+    "is_alive: the daemon owns its PID record and the kernel owns the process identity and command-line records"
+  ],
+  [
+    "src/daemon/pidfile.rs",
+    "let a_daemon_binary = std::fs::read(format!(\"/proc/{pid}/cmdline\"))",
+    "is_alive: the daemon owns its PID record and the kernel owns the process identity and command-line records"
+  ],
+  [
+    "src/daemon/platforms.rs",
+    "let legacy = match crate::storage::atomic::read_regular(directory.join(\"telegram-updates-taken.json\")) {",
+    "for_the_agent: the daemon owns the legacy delivery ledger and queued platform messages being recovered"
+  ],
+  [
+    "src/daemon/platforms.rs",
+    "let raw = match crate::storage::atomic::read_regular(&self.path) {",
+    "Waiting jobs are owned durable state; failed or incomplete recovery is logged and blocks overwriting the preserved batch until repair."
+  ],
+  [
+    "src/daemon/registry.rs",
+    "let bytes = crate::storage::atomic::read_record_file(path).map_err(|why| why.to_string())?;",
+    "The daemon owns the held request being checked before cron-fire reconciliation; the house record reader bounds bytes and rejects links, and a failure preserves the request for repair."
+  ],
+  [
+    "src/daemon/registry.rs",
+    "let bytes = crate::storage::atomic::read_record_file(&path).map_err(|why| why.to_string())?;",
+    "The daemon owns the held request being replayed; the house record reader bounds bytes and rejects links, and a failure leaves the request on disk for repair without replay."
+  ],
+  [
+    "src/daemon/registry.rs",
+    "let mut saved = std::fs::read(layout.session(id).join(\"daemon_state.json\")).ok().and_then(|bytes| serde_json::from_slice::<Value>(&bytes).ok()).unwrap_or_else(|| json!({}));",
+    "detached_row: the daemon owns detached session state and the kernel owns resident-memory status"
+  ],
+  [
+    "src/daemon/registry.rs",
+    "let status = std::fs::read_to_string(\"/proc/self/status\").ok()?;",
+    "resident_kb: the daemon owns detached session state and the kernel owns resident-memory status"
+  ],
+  [
+    "src/daemon/settings.rs",
+    "file.take(crate::config::load::CONFIG_FILE_MOST + 1).read_to_string(&mut text).map_err(|err| project_io_refusal(&path, &err, false))?;",
+    "project_values_checked: the project configuration descriptor is capped by take(CONFIG_FILE_MOST + 1)"
+  ],
+  [
+    "src/events/auth.rs",
+    "file.take(most + 1).read_to_end(&mut bytes)?;",
+    "read_regular: the opened authentication record is read only through take(most + 1)"
+  ],
+  [
+    "src/events/chain.rs",
+    "pending_file.take(4097).read_to_end(&mut raw)?;",
+    "recover_pending: the pending chain marker is capped at 4097 bytes; the event log is the daemon-owned chain being recovered and is compared whole"
+  ],
+  [
+    "src/events/chain.rs",
+    "let body = atomic::read_regular(events_path)?;",
+    "recover_pending_checked: the daemon owns the event log; recovery compares every event against the authenticated receipt and existing chain after a descriptor regular-file check"
+  ],
+  [
+    "src/events/log.rs",
+    "file.read_to_end(&mut fresh)?;",
+    "parsed_after_scan: the event log is appended by the daemon and must be read in full to retain its sequence and line counts; blob reads have their own byte cap"
+  ],
+  [
+    "src/events/log.rs",
+    "file.read_to_end(&mut fresh)?;",
+    "parsed_after_scan: the event log is appended by the daemon and must be read in full to retain its sequence and line counts; blob reads have their own byte cap"
+  ],
+  [
+    "src/events/log.rs",
+    "file.take(most.saturating_add(1)).read_to_end(&mut bytes)?;",
+    "read_blob_within: the event log is appended by the daemon and must be read in full to retain its sequence and line counts; blob reads have their own byte cap"
+  ],
+  [
+    "src/events/log.rs",
+    "crate::storage::atomic::read_regular(path).map_or(0, |bytes| bytes.iter().filter(|byte| **byte == b'\\n').count())",
+    "file_lines: the event log is appended by the daemon and must be read in full to retain its sequence and line counts; blob reads have their own byte cap"
+  ],
+  [
+    "src/gateway/registry.rs",
+    "match crate::storage::atomic::read_regular_text(layout.license_overrides()) {",
+    "load: the license override registry is written by the local owner and consumed as one TOML document"
+  ],
+  [
+    "src/gateway/store.rs",
+    "let body = std::fs::read_to_string(path).map_err(|err| format!(\"{dir}: {err}\"))?;",
+    "load: the locally installed license directory owns the document used to construct the license record"
+  ],
+  [
+    "src/install/requirements.rs",
+    "let Ok(status) = std::fs::read_to_string(proc_root.join(\"self\").join(\"status\")) else {",
+    "seccomp_present: the kernel and host own these process, memory and machine description files"
+  ],
+  [
+    "src/install/requirements.rs",
+    "std::fs::read_to_string(path)",
+    "read_trimmed: the kernel and host own these process, memory and machine description files"
+  ],
+  [
+    "src/install/requirements.rs",
+    "let meminfo = std::fs::read_to_string(\"/proc/meminfo\").ok()?;",
+    "total_ram: the kernel and host own these process, memory and machine description files"
+  ],
+  [
+    "src/main.rs",
+    "let text = match std::fs::read_to_string(path) {",
+    "cmd_validate_schema: the operator explicitly validates this local schema or configuration document as one complete input"
+  ],
+  [
+    "src/main.rs",
+    "let body = match std::fs::read_to_string(&path) {",
+    "cmd_config_check: the operator explicitly validates this local schema or configuration document as one complete input"
+  ],
+  [
+    "src/mcp/admission.rs",
+    "file.take(1024 * 1024 + 1).read_to_end(&mut bytes).map_err(|why| why.to_string())?;",
+    "load: the admission record is read through take(1 MiB + 1)"
+  ],
+  [
+    "src/mcp/provider.rs",
+    "let mut bytes=Vec::new(); file.read_to_end(&mut bytes)?; Ok(bytes)",
+    "allow_global: the daemon owns its locked global RPC rate record and session replay log; the full records reconstruct rate and event state"
+  ],
+  [
+    "src/mcp/provider.rs",
+    ".and_then(|mut file| crate::storage::atomic::read_record_bytes(&mut file, &path)) {",
+    "the reporting tool appends project metric history; a granted repository controls this file so the descriptor walk refuses links and pipes and the record reader caps metadata and consumed bytes"
+  ],
+  [
+    "src/mcp/shapes.rs",
+    "let text = match crate::storage::atomic::read_regular_text(&file) {",
+    "read_approved: the operator owns the approved tool-shape document and it is read as one complete approval record"
+  ],
+  [
+    "src/mcp/stdio.rs",
+    "match std::fs::read_to_string(format!(\"/proc/{pid}/stat\")) {",
+    "leader_has_exited: the kernel owns the child process stat record used to check its exit"
+  ],
+  [
+    "src/mcp/tokens.rs",
+    "file.take(64 * 1024 * 1024 + 1).read_to_end(&mut bytes)?;",
+    "read_tokens: the token store read is capped by take(64 MiB + 1)"
+  ],
+  [
+    "src/mcp/wire.rs",
+    "file.take(1024 * 1024 + 1).read_to_end(&mut bytes).map_err(|why| format!(\"The MCP encryption file cannot be read: {why}. {MANUAL}\"))?;",
+    "encryption_file_bytes: the encryption input is read through take(1 MiB + 1)"
+  ],
+  [
+    "src/memory/tool.rs",
+    "source.take(most + 1).read_to_end(&mut body)?;",
+    "memory_text_at: the memory descriptor is regular and no-follow and is capped by take(most + 1)"
+  ],
+  [
+    "src/modes/package.rs",
+    "std::fs::read_to_string(dir.join(trimmed)).map_err(|err| match err.kind() {",
+    "resolve_layer: the local installed mode owns the layer file declared by its manifest"
+  ],
+  [
+    "src/plugin/install.rs",
+    "let outcome = match std::fs::read_to_string(dir.join(crate::contribution::FILE)) {",
+    "discover_or_refuse: the local installation owns its unpacked manifest and reads the complete declaration for discovery"
+  ],
+  [
+    "src/plugin/lock.rs",
+    "match crate::storage::atomic::read_regular_text(path) {",
+    "the_record_as_written: the local installed package owns the lock, manifest and listed members; complete member bytes determine integrity digests"
+  ],
+  [
+    "src/plugin/lock.rs",
+    "std::io::Read::read_to_end(&mut folder.file_inside(&name)?, &mut bytes)?;",
+    "collect: the local installed package owns the lock, manifest and listed members; complete member bytes, opened beneath the held folder without following links, determine integrity digests"
+  ],
+  [
+    "src/plugin/lock.rs",
+    "let now = crate::storage::atomic::read_regular(dir.join(&file.path))",
+    "changed_recorded_file: the local installed package owns the lock, manifest and listed members; complete member bytes determine integrity digests"
+  ],
+  [
+    "src/plugin/toolcache.rs",
+    "Some(path) => crate::events::log::sha256_hex(&crate::storage::atomic::read_regular(path).ok()?),",
+    "fingerprint: the local installed executable is hashed whole and the daemon owns its saved tool-cache document"
+  ],
+  [
+    "src/plugin/toolcache.rs",
+    "let Ok(text) = crate::storage::atomic::read_regular_text(path(layout)) else {",
+    "load: the local installed executable is hashed whole and the daemon owns its saved tool-cache document"
+  ],
+  [
+    "src/projects/lifecycle.rs",
+    "let said = std::fs::read_to_string(format!(\"/proc/self/fdinfo/{}\", file.as_raw_fd()))?;",
+    "mount_id: the kernel writes this descriptor's fdinfo, a few short lines, and no person or repository controls it"
+  ],
+  [
+    "src/projects/mod.rs",
+    ".and_then(|mut file| std::io::Read::read_to_string(&mut file, &mut held))",
+    "of_data_root: the daemon creates and owns the seal key and reopens it without following a link to recover its complete secret"
+  ],
+  [
+    "src/projects/mod.rs",
+    "let bytes = if held_to_a_page { a_page_of(&mut file, most)? } else { crate::storage::atomic::read_record_bytes(&mut file, path)? };",
+    "the daemon appends the project log and the repository can supply its initial contents; the held project directory refuses linked files, page callers set a smaller explicit ceiling, and every caller remains under the record budget"
+  ],
+  [
+    "src/projects/mod.rs",
+    "std::io::Read::read_to_end(&mut std::io::Read::take(reader, most.saturating_add(1)), &mut bytes)?;",
+    "a_page_of: a page's read of a project log is held to the page's byte limit plus one, so a log past it is refused without reading the rest"
+  ],
+  [
+    "src/projects/identity.rs",
+    "let text = match crate::storage::atomic::read_regular_text(&path) {",
+    "held: the daemon owns the project id list and reads it as one JSON document"
+  ],
+  [
+    "src/projects/mod.rs",
+    "match crate::storage::atomic::read_regular_text(path) {",
+    "a_list_it_can_read: the daemon owns the project registry, list and coordinator records and reads each as one JSON document"
+  ],
+  [
+    "src/tools/canary/actions.rs",
+    "let recorded = crate::storage::atomic::read_record_text(&session_dir.join(crate::tools::orchestrate::STOPPED_AT_SHUTDOWN))",
+    "a_job_nothing_will_start_again: the daemon writes the stopped-containers record under the session folder at a stop and reads it back through the bounded record reader"
+  ],
+  [
+    "src/tools/orchestrate.rs",
+    "let status = match std::fs::read_to_string(format!(\"/proc/{pid}/status\")) { Ok(status) => status, Err(_) => return false };",
+    "the kernel owns this /proc document and supplies a finite record"
+  ],
+  [
+    "src/tools/orchestrate.rs",
+    "let daemon_status = match std::fs::read_to_string(\"/proc/self/status\") { Ok(status) => status, Err(_) => return false };",
+    "the kernel owns this /proc document and supplies a finite record"
+  ],
+  [
+    "src/tools/orchestrate.rs",
+    "let group = match std::fs::read_to_string(format!(\"/proc/{pid}/cgroup\")) { Ok(group) => group, Err(_) => return false };",
+    "the kernel owns this /proc document and supplies a finite record"
+  ],
+  [
+    "src/tools/orchestrate.rs",
+    "let mut kept_ids: Vec<String> = crate::storage::atomic::read_record_text(&record).unwrap_or_default().lines().map(str::trim).filter(|id| a_container_id(id)).map(str::to_string).collect();",
+    "keep_the_stopped: the daemon owns the stopped-containers record it wrote under the session folder; the bounded record reader caps it"
+  ],
+  [
+    "src/reachability.rs",
+    "let Ok(raw) = std::fs::read_to_string(src_root().join(file)) else {",
+    "review_state: the developer-only source census owns its local checkout and needs complete source files to construct the reference graph"
+  ],
+  [
+    "src/reachability.rs",
+    "&& let Ok(raw) = std::fs::read_to_string(&path)",
+    "stripped_product_sources: the developer-only source census owns its local checkout and needs complete source files to construct the reference graph"
+  ],
+  [
+    "src/reachability.rs",
+    "&& let Ok(raw) = std::fs::read_to_string(&path)",
+    "all_sources: the developer-only source census owns its local checkout and needs complete source files to construct the reference graph"
+  ],
+  [
+    "src/reachability.rs",
+    "let Ok(raw) = std::fs::read_to_string(&file) else {",
+    "reference_graph: the developer-only source census owns its local checkout and needs complete source files to construct the reference graph"
+  ],
+  [
+    "src/reporting/history.rs",
+    ".and_then(|mut file| crate::storage::atomic::read_record_bytes(&mut file, index)) {",
+    "History repair merges project history with session events; the fixed history is opened relative to ReportDirectory held before validation and writing, O_NOFOLLOW regular-file checked, with metadata and consumed bytes bounded to the record budget."
+  ],
+  [
+    "src/sandbox/cgroup.rs",
+    "control_mounts_in(&std::fs::read(\"/proc/self/mountinfo\")?)",
+    "control_mounts: the kernel owns these cgroup controller, process and mount records"
+  ],
+  [
+    "src/sandbox/cgroup.rs",
+    "cgroup2_mount_in(&std::fs::read(\"/proc/self/mountinfo\").ok()?)",
+    "cgroup2_mount: the kernel owns these cgroup controller, process and mount records"
+  ],
+  [
+    "src/sandbox/cgroup.rs",
+    "let content = std::fs::read_to_string(\"/proc/self/cgroup\").ok()?;",
+    "own_cgroup: the kernel owns these cgroup controller, process and mount records"
+  ],
+  [
+    "src/sandbox/cgroup.rs",
+    "let subtree = std::fs::read_to_string(dir.join(\"cgroup.subtree_control\")).ok()?;",
+    "usable_controllers: the kernel owns these cgroup controller, process and mount records"
+  ],
+  [
+    "src/sandbox/cgroup.rs",
+    "std::fs::read_to_string(self.path.join(file)).ok()",
+    "read: the kernel owns these cgroup controller, process and mount records"
+  ],
+  [
+    "src/sandbox/cgroup.rs",
+    "match std::fs::read_to_string(self.path.join(\"cgroup.procs\")) {",
+    "is_empty: the kernel owns these cgroup controller, process and mount records"
+  ],
+  [
+    "src/sandbox/classifier.rs",
+    "let text = match std::fs::read_to_string(path) {",
+    "load_file: the local classifier owns its cache file and loads the saved cache as one document"
+  ],
+  [
+    "src/sandbox/kill.rs",
+    "if let Ok(children) = std::fs::read_to_string(task.path().join(\"children\")) {",
+    "our_process_ids: the kernel owns process identity, environment, children and cgroup files used to identify the daemon descendants"
+  ],
+  [
+    "src/sandbox/kill.rs",
+    "let Ok(environment) = std::fs::read(format!(\"/proc/{pid}/environ\")) else { continue; };",
+    "collect_orphans: the kernel owns process identity, environment, children and cgroup files used to identify the daemon descendants"
+  ],
+  [
+    "src/sandbox/kill.rs",
+    "let text = std::fs::read_to_string(format!(\"/proc/{pid}/stat\")).ok()?;",
+    "stat_of: the kernel owns process identity, environment, children and cgroup files used to identify the daemon descendants"
+  ],
+  [
+    "src/sandbox/kill.rs",
+    "let text = std::fs::read_to_string(format!(\"/proc/{pid}/status\")).ok()?;",
+    "name_of: the kernel owns process identity, environment, children and cgroup files used to identify the daemon descendants"
+  ],
+  [
+    "src/sandbox/kill.rs",
+    "let text = std::fs::read_to_string(format!(\"/proc/{pid}/cgroup\")).ok()?;",
+    "cgroup_of: the kernel owns process identity, environment, children and cgroup files used to identify the daemon descendants"
+  ],
+  [
+    "src/sandbox/kill.rs",
+    "let Ok(cmdline) = std::fs::read(format!(\"/proc/{pid}/cmdline\")) else {",
+    "runs_a_daemon: the kernel owns process identity, environment, children and cgroup files used to identify the daemon descendants"
+  ],
+  [
+    "src/sandbox/recovery.rs",
+    "let raw = std::fs::read_to_string(format!(\"/proc/{pid}/stat\"))?;",
+    "identity: the kernel owns process identity, boot identity and environment; recovery and group-member documents have explicit take limits"
+  ],
+  [
+    "src/sandbox/recovery.rs",
+    "std::fs::read_to_string(\"/proc/sys/kernel/random/boot_id\").map(|value| value.trim().to_string())",
+    "boot: the kernel owns process identity, boot identity and environment; recovery and group-member documents have explicit take limits"
+  ],
+  [
+    "src/sandbox/recovery.rs",
+    "(&mut file).take(65537).read_to_end(&mut bytes)?;",
+    "read_record: the kernel owns process identity, boot identity and environment; recovery and group-member documents have explicit take limits"
+  ],
+  [
+    "src/sandbox/recovery.rs",
+    "let environment = match std::fs::read(entry.path().join(\"environ\")) {",
+    "marker_processes: the kernel owns process identity, boot identity and environment; recovery and group-member documents have explicit take limits"
+  ],
+  [
+    "src/sandbox/recovery.rs",
+    "file.take(1024 * 1024 + 1).read_to_string(&mut members)?;",
+    "group_members: the kernel owns process identity, boot identity and environment; recovery and group-member documents have explicit take limits"
+  ],
+  [
+    "src/sandbox/spawn.rs",
+    "std::fs::read_to_string(\"/proc/sys/kernel/apparmor_restrict_unprivileged_userns\")",
+    "apparmor_restricts_user_namespaces: the kernel owns this namespace restriction setting"
+  ],
+  [
+    "src/security/disclosure.rs",
+    "std::fs::read_to_string(security_md_path()?).ok()",
+    "published: the installed local program owns its published security disclosure document"
+  ],
+  [
+    "src/security/door_server.rs",
+    ".read_to_string(&mut text)",
+    "read_allowlist: the operator owns the bootstrap door allowlist and it is read as a complete access document"
+  ],
+  [
+    "src/security/outbound.rs",
+    "file.take(most.saturating_add(1)).read_to_end(&mut bytes)?;",
+    "read_file_within: the house reader is regular-file-only and capped by take(most + 1)"
+  ],
+  [
+    "src/security/signing.rs",
+    "file.take((POLICY_LIMIT + 1) as u64).read_to_end(&mut bytes).map_err(|why| why.to_string())?;",
+    "read_records: the policy and installed-signature readers are capped by take(POLICY_LIMIT + 1)"
+  ],
+  [
+    "src/security/signing.rs",
+    "file.take((POLICY_LIMIT + 1) as u64).read_to_end(&mut bytes).map_err(|why| why.to_string())?;",
+    "keys_with_installed_signature: the policy and installed-signature readers are capped by take(POLICY_LIMIT + 1)"
+  ],
+  [
+    "src/session/chosen.rs",
+    "let text = crate::storage::atomic::read_regular_text(&at).map_err(|err| format!(\"{}: {err}\", at.display()))?;",
+    "chosen_in: the session owns its saved chosen-model record and consumes that record as one JSON document"
+  ],
+  [
+    "src/session/detached.rs",
+    "let text = match crate::storage::atomic::read_regular_text(&path) {",
+    "drain: the spool is written by this session worker and drained as its own output"
+  ],
+  [
+    "src/session/history.rs",
+    "match crate::storage::atomic::read_regular(path) {",
+    "hash_file: the local session owns the captured snapshot and image blobs whose complete bytes determine hashes or rendered images"
+  ],
+  [
+    "src/session/live.rs",
+    "let cmdline = std::fs::read(format!(\"/proc/{pid}/cmdline\")).ok()?;",
+    "writer_still_running: the kernel owns process command lines; installed contribution metadata and kept image blobs belong to the local session"
+  ],
+  [
+    "src/session/live.rs",
+    "let text = crate::storage::atomic::read_regular_text(dir.join(crate::contribution::FILE)).ok()?;",
+    "auto_load_notice: the kernel owns process command lines; installed contribution metadata and kept image blobs belong to the local session"
+  ],
+  [
+    "src/session/live.rs",
+    "let bytes = crate::storage::atomic::read_regular(kept_in.join(&name)).ok()?;",
+    "images_kept_for: the kernel owns process command lines; installed contribution metadata and kept image blobs belong to the local session"
+  ],
+  [
+    "src/session/live.rs",
+    "let read = || crate::events::auth::read_regular(&path,32,true);",
+    "read_or_create_fence_key: the session's own private boundary key, read as at most 32 bytes from a regular, single-link file the daemon wrote"
+  ],
+  [
+    "src/sandbox/tiers.rs",
+    "let mut count: DeviceCount = match crate::storage::atomic::read_regular(&path) {",
+    "with_device_count: the daemon owns each device record's unasked-call count under its data root, read whole under the record's exclusive lock like the root safety-question ledger"
+  ],
+  [
+    "src/session/origin.rs",
+    "match crate::storage::atomic::read_regular(sidecar) {",
+    "read_origin: the daemon owns the causal-origin sidecar and shared question ledger; every stored root or charge must be considered together after a descriptor regular-file check"
+  ],
+  [
+    "src/session/origin.rs",
+    "let mut times: Vec<i64> = match crate::storage::atomic::read_regular(&path) {",
+    "charge_safety_roots: the daemon owns the causal-origin sidecar and shared question ledger; every stored root or charge must be considered together after a descriptor regular-file check"
+  ],
+  [
+    "src/setup/cadence.rs",
+    "let text = match crate::storage::atomic::read_regular_text(&path) {",
+    "read_checked: the local setup owns the cadence state document it previously saved"
+  ],
+  [
+    "src/setup/model.rs",
+    "std::io::Read::read_to_end(&mut stdout, &mut text).map(|_| text)",
+    "installed_models: the pipe belongs to the model-listing child spawned by this setup command and is drained after it exits"
+  ],
+  [
+    "src/setup/systemd.rs",
+    "let unit = crate::storage::atomic::read_regular_text(unit_dir.join(format!(\"{}.service\", unit_name_for(layout)))).ok()?;",
+    "path_a_login_unit_carries: the local setup owns the generated service units and the operator owns the configuration used to rebuild them"
+  ],
+  [
+    "src/setup/systemd.rs",
+    "let text = match crate::storage::atomic::read_regular_text(layout.config()) {",
+    "variables_the_configuration_needs: the local setup owns the generated service units and the operator owns the configuration used to rebuild them"
+  ],
+  [
+    "src/setup/systemd.rs",
+    "if std::fs::read_to_string(&path).is_ok_and(|held| held == body) {",
+    "run: the local setup owns the generated service units and the operator owns the configuration used to rebuild them"
+  ],
+  [
+    "src/skills/eligibility.rs",
+    "let text = match crate::storage::atomic::read_regular_text(at) {",
+    "read_or_why: the local installed skill owns its eligibility metadata document"
+  ],
+  [
+    "src/skills/evals.rs",
+    "let text = crate::storage::atomic::read_regular_text(path).map_err(|err| format!(\"{file}: {err}\"))?;",
+    "read_case: the operator explicitly runs this local skill case and reads the complete case document"
+  ],
+  [
+    "src/skills/install.rs",
+    "file.take(MAX_LOCAL_MEMBER_BYTES + 1).read_to_end(&mut bytes).map_err(|err| format!(\"`{named}`: {err}\"))?;",
+    "read_member: the local package member is read through take(MAX_LOCAL_MEMBER_BYTES + 1)"
+  ],
+  [
+    "src/skills/invoke.rs",
+    "file.take(64 * 1024 * 1024 + 1).read_to_end(&mut bytes).map_err(|e|e.to_string())?;",
+    "read_skill_text: the skill body is capped by take(64 MiB + 1)"
+  ],
+  [
+    "src/storage/archive.rs",
+    "file.read_to_end(&mut data)?;",
+    "read_export_file: the export owns its checked regular member; import owns the staging member; decompression is capped by the archive ceiling"
+  ],
+  [
+    "src/storage/archive.rs",
+    "data.read_to_end(&mut bytes)?;",
+    "read_members: each member is read as the archive walker hands it out, capped by the archive ceiling the caller names"
+  ],
+  [
+    "src/storage/archive.rs",
+    "file.read_to_end(&mut data)?;",
+    "unpack: the export owns its checked regular member; import owns the staging member; decompression is capped by the archive ceiling"
+  ],
+  [
+    "src/storage/archive.rs",
+    "(&mut *reader).take(size).read_to_end(&mut body)?;",
+    "an extended tar header, refused above EXTENDED_HEADER_LIMIT on the line before and read only up to its declared size"
+  ],
+  [
+    "src/storage/atomic.rs",
+    "file.take(record_file_budget() + 1).read_to_end(&mut bytes)?;",
+    "read_record_bytes: the daemon owns the JSONL streams and held documents updated under its lock; bounded record bytes use take(record_file_budget + 1)"
+  ],
+  [
+    "src/storage/atomic.rs",
+    "String::from_utf8(read_record_file(path)?).map_err(|why| io::Error::new(io::ErrorKind::InvalidData, why))",
+    "shared record-reader implementation: the writer is determined by each separately inventoried product caller; metadata and consumed bytes are both capped at the record budget and the UTF-8 wrapper preserves that ceiling"
+  ],
+  [
+    "src/storage/atomic.rs",
+    "let bytes = match if bounded { read_record_file(path) } else { read_regular(path) } {",
+    "read_lines_with_budget: the daemon owns the JSONL streams and held documents updated under its lock; bounded record bytes use take(record_file_budget + 1)"
+  ],
+  [
+    "src/storage/notes.rs",
+    "open_note(path)?.read_to_string(&mut body)?;",
+    "read_note: the owner-managed note is opened through open_note and read as a complete document for a preserving edit"
+  ],
+  [
+    "src/storage/tree.rs",
+    "let carrying = match std::fs::read(&record) {",
+    "reap_what_dead_copies_left: the copy-recovery marker was written by the daemon for its own copy operation"
+  ],
+  [
+    "src/tools/beneath.rs",
+    "file.take(most.saturating_add(1)).read_to_end(&mut bytes)?;",
+    "read_beneath_up_to: the descriptor walk refuses links and nonregular files and takes at most most + 1 bytes"
+  ],
+  [
+    "src/tools/canary/sample.rs",
+    "let stat = std::fs::read_to_string(format!(\"/proc/{pid}/stat\")).ok();",
+    "observe_process: the kernel owns process metrics; the log-tail reader takes at most WINDOW bytes"
+  ],
+  [
+    "src/tools/canary/sample.rs",
+    "std::fs::read_to_string(\"/proc/uptime\")",
+    "read_uptime: the kernel owns process metrics; the log-tail reader takes at most WINDOW bytes"
+  ],
+  [
+    "src/tools/canary/sample.rs",
+    "let status = std::fs::read_to_string(format!(\"/proc/{pid}/status\")).ok()?;",
+    "read_rss_mb: the kernel owns process metrics; the log-tail reader takes at most WINDOW bytes"
+  ],
+  [
+    "src/tools/canary/sample.rs",
+    "if file.take(WINDOW).read_to_end(&mut buffer).is_err() {",
+    "tail: the kernel owns process metrics; the log-tail reader takes at most WINDOW bytes"
+  ],
+  [
+    "src/tools/convert.rs",
+    "file.take(MAX_INPUT_BYTES as u64 + 1).read_to_end(&mut bytes).map_err(|e| e.to_string())?;",
+    "convert: the conversion input is capped by take(MAX_INPUT_BYTES + 1)"
+  ],
+  [
+    "src/tools/exec.rs",
+    "file.take(most.saturating_add(1)).read_to_end(&mut bytes)?;",
+    "checked_bytes_within: the checked reader opens without following a link, compares the opened path with the checked one, and takes at most most + 1 bytes"
+  ],
+  [
+    "src/tools/exec.rs",
+    "file.take(MAX_TOOL_FILE_BYTES + 1).read_to_string(&mut body)?;",
+    "checked_text: the file and grep readers use their explicit MAX_TOOL_FILE_BYTES or file_cap take limits"
+  ],
+  [
+    "src/tools/exec.rs",
+    "file.take(file_cap.saturating_add(1)).read_to_string(&mut body)?;",
+    "grep: the file and grep readers use their explicit MAX_TOOL_FILE_BYTES or file_cap take limits"
+  ],
+  [
+    "src/tools/inspect.rs",
+    ".and_then(|file| file.take(MOST_DIFF_FILE_BYTES + 1).read_to_end(&mut bytes))",
+    "read_text: the diff reader caps input through take(MOST_DIFF_FILE_BYTES + 1)"
+  ],
+  [
+    "src/tools/inspect.rs",
+    "if file.take(BYTES_READ_TO_TELL_TEXT_FROM_BINARY).read_to_end(&mut head).is_err() || head.contains(&0) {",
+    "text_files_git_printed_as_binary: reads at most BYTES_READ_TO_TELL_TEXT_FROM_BINARY bytes through take() to tell a text file from a binary one"
+  ],
+  [
+    "src/tools/notebook.rs",
+    "file.take(MAX_NOTEBOOK_BYTES + 1).read_to_string(&mut text).map_err(|error| format!(\"Notebook: the executed notebook is not readable text: {error}. The operator inspects the jupyter install. Do not retry.\"))?;",
+    "load_executed: the executed notebook is opened without following a link, must be a regular file with one link, and is capped by take(MAX_NOTEBOOK_BYTES + 1)"
+  ],
+  [
+    "src/tools/orchestrate.rs",
+    "let text = crate::storage::atomic::read_regular_text(&record).ok()?;",
+    "start_after_a_shutdown: the local daemon owns the child-start recovery record"
+  ],
+  [
+    "src/tools/paths.rs",
+    "false => match std::fs::read_to_string(&marker)",
+    "the_enclosing_repository: the local Git repository owns its worktree and common-directory markers"
+  ],
+  [
+    "src/tools/paths.rs",
+    "if let Some(common) = std::fs::read_to_string(git_dir.join(\"commondir\"))",
+    "the_enclosing_repository: the local Git repository owns its worktree and common-directory markers"
+  ],
+  [
+    "src/tools/report.rs",
+    ".and_then(|mut file| crate::storage::atomic::read_record_bytes(&mut file, &path)) {",
+    "uncached_history_in: Report opens its fixed history using O_NOFOLLOW openat relative to the data directory held for the complete call, refuses special files, then applies the record byte budget"
+  ],
+  [
+    "src/tools/snapshot.rs",
+    "std::io::Read::read_to_string(&mut std::io::Read::take(file, 4096), &mut pointer).map(|_| pointer)",
+    "operation_in_progress: the project can supply its .git pointer, so it is opened as a regular file with O_NOFOLLOW and O_NONBLOCK and read through take(4096)"
+  ],
+  [
+    "src/tools/snapshot.rs",
+    "let text = std::fs::read_to_string(&path)",
+    "load: the project owns its Git operation marker and the session owns its restore blobs and snapshot index"
+  ],
+  [
+    "src/tools/snapshot.rs",
+    "std::io::Read::read_to_end(&mut std::io::Read::take(file, MAX_BYTES + 1), &mut held).ok()?;",
+    "holds_its_capture: a project file opened O_NOFOLLOW and O_NONBLOCK and checked to be a regular file, read to at most MAX_BYTES + 1 bytes and compared with the captured hash"
+  ],
+  [
+    "src/tools/todo.rs",
+    "let text = std::fs::read_to_string(path)",
+    "load: the local session owns the complete todo document used for the next update"
+  ],
+  [
+    "src/update/apply.rs",
+    "file.take(65537).read_to_end(&mut bytes).map_err(|why| format!(\"The update recovery record contents could not be read: {why}. The operator should repair the record ownership and permissions before starting.\"))?;",
+    "read_attempt: the local installation owns its binary and detached signatures, needed whole for verification and rollback; recovery metadata has explicit take limits"
+  ],
+  [
+    "src/update/apply.rs",
+    ".and_then(|file| file.take(64 * 1024).read_to_string(&mut text))",
+    "finish_a_placement_a_crash_cut_short: the local installation owns its binary and detached signatures, needed whole for verification and rollback; recovery metadata has explicit take limits"
+  ],
+  [
+    "src/update/apply.rs",
+    "let installed = std::fs::read(exe).map_err(|why| format!(\"The installed binary could not be read: {why}. The operator should repair the installed binary path and its ownership and permissions, then retry.\"))?;",
+    "finish_a_placement_a_crash_cut_short: the local installation owns its binary and detached signatures, needed whole for verification and rollback; recovery metadata has explicit take limits"
+  ],
+  [
+    "src/update/apply.rs",
+    "match std::fs::read(path) {",
+    "place_checked: the local installation owns its binary and detached signatures, needed whole for verification and rollback; recovery metadata has explicit take limits"
+  ],
+  [
+    "src/update/apply.rs",
+    "match std::fs::read(&signature) {",
+    "put_the_previous_back_checked: the local installation owns its binary and detached signatures, needed whole for verification and rollback; recovery metadata has explicit take limits"
+  ],
+  [
+    "src/update/apply.rs",
+    "let bytes = std::fs::read(&previous_signature).map_err(|why| format!(\"The updater could not inspect or preserve its installation file: {why}. The operator should repair the installation path and its ownership and permissions before retrying.\"))?;",
+    "put_the_previous_back_checked: the local installation owns its binary and detached signatures, needed whole for verification and rollback; recovery metadata has explicit take limits"
+  ],
+  [
+    "src/update/release.rs",
+    "let pem = std::fs::read(&path).map_err(|why| {",
+    "download: the local operator owns the signing key document selected for release verification"
+  ],
+  [
+    "src/storage/atomic.rs",
+    "open_regular_file(path.as_ref(), false)?.read_to_end(&mut bytes)?;",
+    "read_regular: the shared reader refuses non-regular files and keeps each separately inventoried caller's bound"
+  ],
+  [
+    "src/storage/atomic.rs",
+    "open_regular_file(path.as_ref(), false)?.read_to_string(&mut text)?;",
+    "read_regular_text: the shared text reader refuses non-regular files and keeps each separately inventoried caller's bound"
+  ],
+  [
+    "src/storage/atomic.rs",
+    "read_record_bytes(&mut open_regular_file(path, false)?, path)",
+    "shared record-reader implementation: the writer is determined by each separately inventoried product caller; metadata and consumed bytes are both capped at the record budget, and the file is refused unless it is a regular file"
+  ],
+  [
+    "src/agents/notices.rs",
+    "let body = match crate::storage::atomic::read_regular_text(&file) {",
+    "take_for: the daemon owns the per-agent notice stream and reads it whole under its own update lock"
+  ],
+  [
+    "src/agents/notices.rs",
+    "let mut body = match crate::storage::atomic::read_regular_text(&file) {",
+    "file_notice: the daemon owns the per-agent notice stream and reads it whole under its own update lock"
+  ],
+  [
+    "src/agents/waiting.rs",
+    "let text = match crate::storage::atomic::read_regular_text(path) {",
+    "read_waiting: the daemon owns the held-wake record and consumes the full saved request document"
+  ],
+  [
+    "src/context/clearing.rs",
+    "let text = crate::storage::atomic::read_regular_text(layout.session_events(session)).unwrap_or_default();",
+    "gather: the daemon owns the session event stream and clearing receipt used to reconstruct cleared context"
+  ],
+  [
+    "src/context/clearing.rs",
+    "let text = match crate::storage::atomic::read_regular_text(&record) {",
+    "cleared_note: the daemon owns the session event stream and clearing receipt used to reconstruct cleared context"
+  ],
+  [
+    "src/context/manager.rs",
+    "let text = crate::storage::atomic::read_regular_text(summary_path(layout, session_id, from, to))",
+    "compacted_spans: the daemon wrote the compaction summary for this session and span"
+  ],
+  [
+    "src/daemon/backups.rs",
+    "let mut status = match crate::storage::atomic::read_regular(home.join(\"backup-status.json\")) {",
+    "operator_backup_status_at: the daemon owns the backup status document and reads the complete previous outcome before changing it"
+  ],
+  [
+    "src/daemon/backups.rs",
+    "let previous = crate::storage::atomic::read_regular(home.join(\"backup-status.json\"))",
+    "sweep_operator_backup: the daemon owns the backup status document and reads the complete previous outcome before changing it"
+  ],
+  [
+    "src/daemon/backups.rs",
+    "let previous = match crate::storage::atomic::read_regular(home.join(\"backup-status.json\")) {",
+    "backup_keep_notice: the daemon owns the backup status document and reads the complete previous outcome before changing it"
+  ],
+  [
+    "src/daemon/credentials.rs",
+    "crate::storage::atomic::read_regular_text(password_path(home)).is_ok_and(|text| a_usable_verifier(&text).is_some())",
+    "is_set: the local daemon owns the password verifier and attempt ledger; full-byte comparisons make password changes recoverable"
+  ],
+  [
+    "src/daemon/credentials.rs",
+    "if crate::storage::atomic::read_regular(password_path(home)).map_err(|why| why.to_string())? != verifier {",
+    "finish_verified_password_change: the local daemon owns the password verifier and attempt ledger; full-byte comparisons make password changes recoverable"
+  ],
+  [
+    "src/daemon/credentials.rs",
+    "let previous = match crate::storage::atomic::read_regular(&path) {",
+    "set_the_password_checked: the local daemon owns the password verifier and attempt ledger; full-byte comparisons make password changes recoverable"
+  ],
+  [
+    "src/daemon/credentials.rs",
+    "let text = match crate::storage::atomic::read_regular_text(password_path(home)) {",
+    "verify_password: the local daemon owns the password verifier and attempt ledger; full-byte comparisons make password changes recoverable"
+  ],
+  [
+    "src/daemon/credentials.rs",
+    "match crate::storage::atomic::read_regular(path) {",
+    "read_attempts: the local daemon owns the password verifier and attempt ledger; full-byte comparisons make password changes recoverable"
+  ],
+  [
+    "src/daemon/device_door.rs",
+    "match crate::storage::atomic::read_regular(path) { Ok(bytes) => serde_json::from_slice(&bytes).map_err(|error| error.to_string()), Err(error) if error.kind()==std::io::ErrorKind::NotFound => Ok(fallback), Err(error)=>Err(error.to_string()) }",
+    "read_device_book: the daemon owns its device key book and reads the complete JSON authority record"
+  ],
+  [
+    "src/daemon/devices.rs",
+    "let body = match crate::storage::atomic::read_regular_text(&at) {",
+    "read_the_book: the daemon owns the device approval book and loads its complete JSON document"
+  ],
+  [
+    "src/daemon/operators_file.rs",
+    "let bytes = match crate::storage::atomic::read_regular(path) {",
+    "problem: the operator owns the authority document whose complete contents must be validated"
+  ],
+  [
+    "src/daemon/updates.rs",
+    "let bytes = match crate::storage::atomic::read_regular(&path) {",
+    "checked_releases: the daemon owns the saved release-check outcome document"
+  ],
+  [
+    "src/mcp/provider.rs",
+    "let text = match crate::storage::atomic::read_regular_text(&path) {",
+    "events_replay: the daemon owns its locked global RPC rate record and session replay log; the full records reconstruct rate and event state"
+  ],
+  [
+    "src/session/mod.rs",
+    "let raw = crate::storage::atomic::read_regular_text(layout.session_meta(session_id)).ok()?;",
+    "read: the daemon writes the session metadata and reads its complete format and state document"
+  ],
+  [
+    "src/session/mod.rs",
+    "let raw = crate::storage::atomic::read_regular_text(layout.session_meta(session_id)).ok()?;",
+    "written_by_a_newer_binary: the daemon writes the session metadata and reads its complete format and state document"
+  ],
+  [
+    "src/session/mod.rs",
+    "let raw = match crate::storage::atomic::read_regular_text(&path) {",
+    "check_file_format: the daemon writes the session metadata and reads its complete format and state document"
+  ],
+  [
+    "src/session/reading.rs",
+    "let body = match crate::storage::atomic::read_regular(&path) {",
+    "of_session: the daemon owns the selected session event stream and reconstructs its history from the complete stream"
+  ],
+  [
+    "src/skills/pins.rs",
+    "let text = match crate::storage::atomic::read_regular_text(&at) {",
+    "pins_or_why: the local operator owns the installed skill pin document"
+  ],
+  [
+    "src/storage/logrotate.rs",
+    "let bytes = crate::storage::atomic::read_regular(src)?;",
+    "compress_file: the daemon owns the log being rotated and compression consumes that complete closed log"
+  ],
+  [
+    "src/tools/canary/state.rs",
+    "let held = match crate::storage::atomic::read_regular_text(&path) {",
+    "append_report: the daemon owns the canary state and report history it reads and updates as whole documents"
+  ],
+  [
+    "src/tools/canary/state.rs",
+    "let text = crate::storage::atomic::read_regular_text(&path)",
+    "load: the daemon owns the canary state and report history it reads and updates as whole documents"
+  ],
+  [
+    "src/events/auth.rs",
+    "let bytes = match read_regular(&path, 32, true) {",
+    "session key: refused above 32 bytes before the read, and only as a private single-link file owned by this account"
+  ],
+  [
+    "src/events/auth.rs",
+    "let bytes = match read_regular(&events.with_file_name(FILE), 4096, false) {",
+    "session authentication record: refused above 4096 bytes before the read"
+  ],
+  [
+    "src/storage/atomic.rs",
+    "let held = match read_regular_text(path) {",
+    "update: the daemon owns the JSONL streams and held documents updated under its lock; bounded record bytes use take(record_file_budget + 1)"
+  ],
+  [
+    "src/config/edit.rs",
+    "match crate::storage::atomic::read_regular(path) {",
+    "set_secret_checked: the operator-owned configuration and secret documents are read whole for formatting-preserving edits, comparison and rollback"
+  ],
+  [
+    "src/config/edit.rs",
+    "match crate::storage::atomic::read_regular(path) {",
+    "set_secret_checked: the operator-owned configuration and secret documents are read whole for formatting-preserving edits, comparison and rollback"
+  ],
+  [
+    "src/setup/mod.rs",
+    "&& crate::storage::atomic::read_regular_text(layout.config()).is_ok_and(|current| current == *prepared && current != *before)",
+    "save_model_checked: the operator owns the setup configuration and secret documents and complete comparisons preserve rollback correctness"
+  ],
+  [
+    "src/setup/mod.rs",
+    "&& crate::storage::atomic::read_regular_text(layout.config()).ok().as_deref() != Some(before.as_str())",
+    "save_model_checked: the operator owns the setup configuration and secret documents and complete comparisons preserve rollback correctness"
+  ],
+  [
+    "src/setup/mod.rs",
+    "let previous = match crate::storage::atomic::read_regular_text(&secret_path) {",
+    "save_model_checked: the operator owns the setup configuration and secret documents and complete comparisons preserve rollback correctness"
+  ],
+  [
+    "src/setup/mod.rs",
+    "let staged_secret = if saves_secret { Some(crate::storage::atomic::read_regular_text(&secret_path)?) } else { None };",
+    "save_model_checked: the operator owns the setup configuration and secret documents and complete comparisons preserve rollback correctness"
+  ],
+  [
+    "src/agents/wake.rs",
+    "for line in std::io::BufReader::new(wire).lines() {",
+    "remote wake: the daemon's answers on its own socket are read one line at a time under the WAKE_SILENCE read timeout, and each line is acted on and dropped; nothing is gathered"
+  ],
+  [
+    "src/cli/catalog_cmd.rs",
+    "for line in std::io::BufReader::new(stdout).lines().map_while(Result::ok) {",
+    "catalog run: the event lines of the resolute child this command started stream through one at a time; only the answer text, the question and the session id are kept"
+  ],
+  [
+    "src/mcp/remote.rs",
+    "for line in reader.lines() {",
+    "the in-process pump forwards each line to the MCP peer as it arrives and keeps none of them"
+  ],
+  [
+    "src/projects/mod.rs",
+    "for line in std::io::BufReader::new(file).lines() {",
+    "files_a_session_wrote: the daemon-owned session event log is streamed one event at a time, keeping at most FILES_SHOWN written paths"
+  ],
+  [
+    "src/projects/person.rs",
+    "match crate::storage::atomic::open_regular_file(&path, true).and_then(|file| std::io::Read::read_to_end(&mut std::io::Read::take(file, MOST_STORE_BYTES + 1), &mut bytes)) {",
+    "read_store: the daemon writes the person key store itself, and the read is held to take(MOST_STORE_BYTES + 1) without following a link"
+  ],
+  [
+    "src/projects/repo.rs",
+    "if let Ok(planned) = crate::storage::atomic::read_regular(git_dir.join(ATTRIBUTES_PLANNED))",
+    "unfinished_cleared: the attributes a cut-short share planned, written by Resolute into its own share folder in the data root, which no tool can reach"
+  ],
+  [
+    "src/projects/repo.rs",
+    "let _ = pipe.read_to_end(&mut held);",
+    "step_within_limit: the output of Resolute's own pinned git or git-lfs step, whose process group is killed at the step's time limit"
+  ],
+  [
+    "src/session/origin.rs",
+    "for line in std::io::BufReader::new(file).lines() {",
+    "recorded_hardware_root: the daemon-owned session event log is streamed until its session_start event, keeping one line at a time"
+  ],
+  [
+    "src/session/origin.rs",
+    "for line in std::io::BufReader::new(file).lines() {",
+    "read_origin: the daemon-owned session event log is streamed one event at a time, keeping only the start payload and the safety claims it carries"
+  ],
+  [
+    "src/daemon/dashboard.rs",
+    "let passing = super::home_network::passing_ipv6_addresses(&std::fs::read_to_string(super::home_network::IPV6_ADDRESS_TABLE).unwrap_or_default());",
+    "certificate names: the kernel owns /proc/net/if_inet6, the table of this machine's IPv6 addresses and their flags"
+  ],
+  [
+    "src/daemon/dashboard_tls.rs",
+    "file.take(MOST_FILE_BYTES + 1).read_to_end(&mut bytes).map_err(|why| format!(\"{} cannot be read: {why}\", path.display()))?;",
+    "certificate_for: the dashboard certificate and key are opened without following links and read through take(MOST_FILE_BYTES + 1)"
+  ],
+  [
+    "src/daemon/home_address.rs",
+    "let table = std::fs::read_to_string(ROUTE_TABLE)",
+    "default_routes: the kernel owns /proc/net/route, the IPv4 routing table"
+  ],
+  [
+    "src/daemon/home_address.rs",
+    "std::fs::read_to_string(\"/proc/sys/kernel/hostname\")",
+    "hostname_here: the kernel owns the machine's hostname record"
+  ],
+  [
+    "src/daemon/home_address.rs",
+    "std::io::Read::read_to_string(&mut std::io::Read::take(file, 64), &mut text).ok().map(|_| text)",
+    "remember_the_home_address: the daemon owns the remembered address in its data root and reads at most 64 bytes of it"
+  ],
+  [
+    "src/setup/firewall.rs",
+    "let _ = (&mut err).take(MOST_SAID).read_to_string(&mut more);",
+    "run_bounded: a firewall tool's error output is read through take(MOST_SAID) and the tool is killed at its deadline"
+  ],
+  [
+    "src/setup/firewall.rs",
+    "let _ = (&mut out).take(MOST_SAID).read_to_string(&mut said);",
+    "run_bounded: a firewall tool's output is read through take(MOST_SAID) and the tool is killed at its deadline"
+  ],
+  [
+    "src/setup/firewall.rs",
+    "std::fs::File::open(path).ok()?.take(MOST_SAID).read_to_string(&mut text).ok()?;",
+    "read_here: the firewall's root-owned configuration is read through take(MOST_SAID)"
+  ],
+  [
+    "src/setup/home_network.rs",
+    "std::fs::File::open(file).ok()?.take(1 << 20).read_to_string(&mut text).ok()?;",
+    "public_cloud_under: cloud-init and the firmware own these machine description files; each is read through take(1 MiB)"
+  ],
+  [
+    "src/agents/connector.rs",
+    "file.take(most.saturating_add(1)).read_to_end(&mut bytes).map_err(|why| format!(\"the file could not be read: {why}\"))?;",
+    "connector file attachment: the read is bounded to the platform's attachment ceiling plus one byte, so an oversized file is refused rather than held."
+  ],
+  [
+    "src/daemon/credentials.rs",
+    "let bytes=crate::storage::atomic::read_regular(password_path(home)).map_err(|why| format!(\"The user password generation cannot be read: {why}. The operator must repair the password file on Linux and sign in again.\"))?;",
+    "password_generation: the local daemon owns the password verifier; the whole file is hashed so a replaced verifier with a reused number still reads as changed."
+  ],
+  [
+    "src/daemon/credentials.rs",
+    "match crate::storage::atomic::read_regular(password_path(home)) {",
+    "the password verifier is the daemon's own small record; full-byte reads make password changes recoverable."
+  ],
+  [
+    "src/daemon/physical_devices.rs",
+    "file.take(1_048_577).read_to_end(&mut bytes).map_err(|why| repair(why.to_string()))?;",
+    "smart_devices.json: the operator-owned device record is read bounded to 1 MiB plus one byte, so an oversized record is refused rather than held."
+  ],
+  [
+    "src/daemon/reminders.rs",
+    "let Ok(text) = crate::storage::atomic::read_regular_text(&queue) else {",
+    "reminders-for-the-agent.jsonl: the session's own small queue of due reminders, drained under its lock."
+  ],
+  [
+    "src/daemon/reminders.rs",
+    "let text = match crate::storage::atomic::read_regular_text(&path) {",
+    "the agent reminder queue read again under its lock before it is rewritten."
+  ],
+  [
+    "src/daemon/smart_devices.rs",
+    "return match crate::storage::atomic::read_regular_text(&path) {",
+    "smart_devices.json: the operator's own small device record."
+  ],
+  [
+    "src/daemon/space.rs",
+    "crate::storage::atomic::open_regular_file(&unwritten_lines_note(log), true).ok()?.take(MOST_NOTE_BYTES + 1).read_to_string(&mut held).ok()?;",
+    "the_note_beside: the unwritten-lines note beside the daemon log is capped by take(MOST_NOTE_BYTES + 1), and a longer note is refused"
+  ],
+  [
+    "src/install/tools.rs",
+    "let mut text=String::new();std::io::Read::read_to_string(&mut file,&mut text)?;",
+    "prepare: the startup file is opened O_NOFOLLOW, Resolute wrote it with the fixed bootstrap text, and the whole text is compared to that constant before any tool starts"
+  ],
+  [
+    "src/install/tools.rs",
+    "let value:serde_json::Value=serde_json::from_reader(file).map_err(std::io::Error::other)?;",
+    "read_install_record: Resolute writes the managed install review record; it is opened O_NOFOLLOW and refused unless it is a private single-link regular file of at most 64 MiB"
+  ],
+  [
+    "src/memory/identity.rs",
+    "match crate::storage::atomic::read_regular_text(path(layout)) {",
+    "read: the operator's identity file in this home, told to every session whole"
+  ],
+  [
+    "src/memory/tool.rs",
+    "match std::fs::read(&path) {",
+    "writes_a_new_or_its_own_topic: a memory topic Resolute's own memory tool writes is hashed whole to tell whether it is still what this session left"
+  ],
+  [
+    "src/sandbox/kill.rs",
+    "if let Ok(environment) = std::fs::read(format!(\"/proc/{at}/environ\"))",
+    "inside_a_tool_tree: the kernel supplies an ancestor's finite environment block, read to find the tool owner marker"
+  ],
+  [
+    "src/sandbox/kill.rs",
+    "let argv = std::fs::read(format!(\"/proc/{at}/cmdline\")).map_err(|_| refused())?;",
+    "inside_a_tool_tree: the kernel supplies an ancestor's finite argument vector"
+  ],
+  [
+    "src/sandbox/kill.rs",
+    "let groups = std::fs::read_to_string(\"/proc/self/cgroup\").map_err(|_| refused())?;",
+    "inside_a_tool_tree: the kernel supplies this process's finite cgroup membership"
+  ],
+  [
+    "src/session/sent.rs",
+    "let bytes = crate::storage::atomic::read_regular(&path).map_err(|why| format!(\"{} cannot be read ({why})\", path.display()))?;",
+    "blob: the session owns its content-addressed blob cache, and the hash is checked as a content hash before the path is formed"
+  ],
+  [
+    "src/session/turn.rs",
+    "&& let Ok(held) = std::fs::read(&path)",
+    "the memory topic this session's own memory write just wrote is hashed whole so a later write can tell whether it is still what this session left"
+  ],
+  [
+    "src/gateway/local_listener.rs",
+    "let _ = file.take(MOST_ACCOUNT_BYTES).read_to_string(&mut text);",
+    "People::of_this_machine: reads at most MOST_ACCOUNT_BYTES of /etc/passwd, /etc/login.defs and the kernel's overflowuid through take() to tell a person's account from a service"
+  ],
+  [
+    "src/gateway/local_listener.rs",
+    "let table = std::fs::read_to_string(table).ok()?;",
+    "a_local_endpoint_another_account_holds: the kernel supplies the finite TCP listener tables, read to find which account owns a local model port"
+  ],
+  [
+    "src/tools/web/search_auto.rs",
+    "let table = std::fs::read_to_string(\"/proc/net/tcp\").ok()?;",
+    "local_owner: the kernel supplies the finite TCP listener table, read to find which user owns the local search port"
+  ],
+  [
+    "src/install/tools.rs",
+    "std::io::Read::read_to_end(&mut std::io::Read::take(&mut file, 4096), &mut bytes)?;",
+    "The publication intent record is read through take(4096), so a grown or replaced file cannot be read whole."
+  ],
+  [
+    "src/sandbox/kill.rs",
+    "let environment = match std::fs::read(proc.join(pid.to_string()).join(\"environ\")) {",
+    "The environment of a process this daemon itself started, read from /proc to find its owner marker; the kernel bounds it by the argument and environment limit set at exec, and no tool can grow it afterwards."
+  ],
+  [
+    "src/sandbox/kill.rs",
+    "let text = match std::fs::read_to_string(proc.join(pid.to_string()).join(\"stat\")) {",
+    "/proc/<pid>/stat is one kernel-written line of fixed fields; no process can make it large."
+  ],
+  [
+    "src/sandbox/kill.rs",
+    "let text = match std::fs::read_to_string(task?.path().join(\"children\")) {",
+    "/proc/<pid>/task/<tid>/children is a kernel-written list of child process ids of a process this daemon started; it is bounded by the process table."
+  ],
+  [
+    "src/sandbox/kill.rs",
+    "match std::fs::read_to_string(proc.join(pid.to_string()).join(\"status\")) {",
+    "/proc/<pid>/status is a fixed set of kernel-written lines for a process this daemon started; no process can make it large."
+  ],
+  [
+    "src/memory/project.rs",
+    "let previous = match crate::storage::atomic::read_regular_text(&path) {",
+    "migrate_held: Resolute owns the persistent legacy memory ownership journal and must preserve every source claim across restarts"
+  ],
+  [
+    "src/projects/lifecycle.rs",
+    "let stat = std::fs::read_to_string(format!(\"/proc/{pid}/stat\")).ok()?;",
+    "began_at: the kernel owns the process stat record and supplies a finite process identity document"
+  ],
+  [
+    "src/projects/lifecycle.rs",
+    "let held = match crate::storage::atomic::read_regular_text(&file) {",
+    "the_marks: Resolute's own processes write this record under its lock, and it holds only the project folders under way now"
+  ],
+  [
+    "src/projects/mod.rs",
+    "match open_unfollowed(&path, std::fs::OpenOptions::new().read(true)).and_then(|file| std::io::Read::read_to_string(&mut std::io::Read::take(file, 64), &mut held)) {",
+    "the_mark: Resolute writes this number under the project log lock, the read is taken to 64 bytes and refuses a link"
+  ],
+  [
+    "src/storage/filesystem.rs",
+    "let boot = std::fs::read_to_string(BOOT_ID).ok()?;",
+    "mount_of: the kernel owns the boot id record and supplies one short line"
+  ],
+  [
+    "src/tools/paths.rs",
+    "std::io::Read::read_to_end(&mut std::io::Read::take(file, GITFILE_CEILING), &mut bytes).ok()?;",
+    "git_pointer: a project-controlled Git pointer is opened as a regular file with O_NOFOLLOW and O_NONBLOCK and bounded by the 4096-byte GITFILE_CEILING take; only its first line is used."
+  ],
+  [
+    "src/tools/paths.rs",
+    "std::io::Read::read_to_end(&mut std::io::Read::take(file, GIT_CONFIG_CEILING), &mut bytes).ok()?;",
+    "git_config_text: the config of a gitdir a project's .git file names is opened as a regular file with O_NOFOLLOW and O_NONBLOCK and bounded by the 64 KiB GIT_CONFIG_CEILING take; only its core.worktree line is used, to check that the gitdir points back at this work tree."
+  ],
+  [
+    "src/session/provider_replay.rs",
+    "file.take(MOST_BYTES + 1).read_to_end(&mut bytes)?;",
+    "read_with_its_stamp: bounded to 16 MiB plus one byte; regular file, account ownership, private mode and one link are checked on the same opened descriptor"
+  ],
+  [
+    "src/tools/paths/git_registry.rs",
+    "match crate::storage::atomic::read_regular_text(&file) {",
+    "load: the daemon owns each repository's Git automation baseline under its private state folder, and the whole record is parsed"
+  ],
+  [
+    "src/tools/paths/git_registry.rs",
+    "if (&file).take(PACKED_REFS_ARE_PROVEN_UP_TO + 1).read_to_end(&mut bytes).is_err() || bytes.len() as u64 != before.st_size as u64 { return false; }",
+    "packed_refs_name_no_replacement: a regular packed-refs opened beneath the Git folder without links is read through a take of PACKED_REFS_ARE_PROVEN_UP_TO + 1, and a longer or changing file proves nothing"
+  ],
+  [
+    "src/tools/paths/git_registry.rs",
+    "let Some(mut baseline) = crate::storage::atomic::read_regular_text(&path).ok().and_then(|text| serde_json::from_str::<Value>(&text).ok()).as_ref().and_then(Baseline::baseline_from_record) else {",
+    "recover: at daemon start every Git automation baseline the daemon wrote in its private state folder is parsed whole; one that cannot be read is skipped with a fault in the daemon log"
+  ],
+  [
+    "src/tools/paths/git_registry.rs",
+    "std::fs::File::from(opened).take(at_most).read_to_string(&mut text).ok()?;",
+    "text_beneath_within: HEAD, a branch ref or an autostash file (A_REF_FILE_IS_READ_TO, 4 KiB) and packed-refs (PACKED_REFS_ARE_PROVEN_UP_TO, 16 MiB) are opened beneath the Git folder without links as regular files and read through a take of that bound; a longer file is cut and reads as no branch"
+  ],
+  [
+    "src/security/bridge.rs",
+    "if file.take(PROC_TCP_TABLE_LIMIT as u64 + 1).read_to_string(&mut text).is_err() || text.len() > PROC_TCP_TABLE_LIMIT { return None; }",
+    "read_proc_tcp_table: kernel TCP ownership evidence is read to at most PROC_TCP_TABLE_LIMIT plus one byte and rejected when oversized before peer admission"
+  ],
+  [
+    "src/security/injection.rs",
+    "std::io::Read::read_to_end(&mut std::io::Read::take(file, 1_048_577), &mut bytes).ok()?;",
+    "a_toolchain_command_may_fetch partial-clone check: the repository's own git config is opened as a regular file and read to at most one MiB plus one byte, and an oversized file is treated as unreadable"
+  ],
+  [
+    "src/tools/paths/git_registry.rs",
+    "let text = seen.filter(|seen| seen.size <= A_GLOBAL_GIT_CONFIG_IS_READ_TO).and_then(|_| crate::storage::atomic::read_record_text(file).ok());",
+    "global_config_as_kept: the operator's own global Git config (~/.gitconfig, ~/.config/git/config, $XDG_CONFIG_HOME/git/config) is read whole only after its lstat size is within A_GLOBAL_GIT_CONFIG_IS_READ_TO (1 MiB), through the bounded record reader, to name a code-running key added during a call"
+  ],
+  [
+    "src/tools/paths/git_registry.rs",
+    "Ok(meta) if meta.is_file() && meta.len() <= A_GLOBAL_GIT_CONFIG_IS_READ_TO => match crate::storage::atomic::read_record_text(&file) {",
+    "why_a_new_repository_is_moved: a NEW repository's config or config.worktree is read whole only when it is a regular file within A_GLOBAL_GIT_CONFIG_IS_READ_TO, through the bounded record reader; a larger or unreadable one moves the repository aside"
+  ],
+  [
+    "src/tools/paths/git_registry.rs",
+    "let kept = crate::storage::atomic::read_record_text(record).ok().and_then(|text| serde_json::from_str::<Value>(&text).ok());",
+    "recover_from: at daemon start a call's new-repository census that the daemon itself wrote in its private registry folder is parsed whole through the bounded record reader; one that cannot be read gives a notice and is removed"
+  ],
+  [
+    "src/sandbox/netns.rs",
+    "if let Err(error) = crate::storage::atomic::open_regular_file(&dir.join(PID_NAMESPACE_MARK), true).and_then(|mark| mark.take(256).read_to_end(&mut named)) {",
+    "The pid namespace marker of an ended process's scratch is read through the no-follow regular-file opener and bounded to 256 bytes before the sweep compares it."
+  ],
+  [
+    "src/tools/extract/mod.rs",
+    ".read_to_end(&mut bytes)",
+    "extract::read: the document Read extracts from is read through file.take(MOST_TEXT + 1), so a file past the extraction ceiling is refused, not read whole"
+  ],
+  [
+    "src/tools/extract/pdf.rs",
+    ".read_to_end(&mut out)",
+    "pdf stream inflate: a FlateDecode stream inflates through storage::archive::Within(.., MOST_STREAM), so a bomb stops at the per-stream ceiling"
+  ],
+  [
+    "src/tools/extract/zip.rs",
+    ".read_to_end(&mut out)",
+    "zip inflate: a deflate entry inflates through storage::archive::Within(.., unpacked), the size its directory declared and the caps already checked"
+  ],
+  [
+    "src/tools/extract/zip.rs",
+    ".read_to_end(&mut tail)",
+    "zip markers: only the last 65,558 bytes (take(65558): end-of-central-directory record plus the largest comment) are read to find the directory"
+  ],
+  [
+    "src/daemon/carried.rs",
+    "match file.take(4096).read_to_string(&mut text) {",
+    "held_before_a_restart: the restart's port record is written by this daemon, opened without following a link and read to a 4096-byte bound"
+  ],
+  [
+    "src/daemon/platforms.rs",
+    "let held = crate::storage::atomic::read_record_file(&path).ok().and_then(|raw| serde_json::from_slice::<serde_json::Map<String, serde_json::Value>>(&raw).ok());",
+    "may_say_it_is_back: the daemon owns chat-back-said.json, a small map of platform:agent to the unix second the bot last said it is back; the house record reader bounds the bytes and refuses links, and an unreadable file only lets the line be said again"
+  ],
+  [
+    "src/security/host_key_offer.rs",
+    "file.take(262145).read_to_end(&mut bytes).map_err(|_|\"The private SSH host-key offer could not be read. The operator must retry the call.\".to_string())?;",
+    "The call-private public offer read is bounded to 256 KiB plus one byte and rejects oversized input before parsing."
+  ],
+  [
+    "src/security/ssh_known_hosts.rs",
+    "file.take(MAX_KNOWN_HOSTS+1).read_to_end(&mut bytes).map_err(|_|\"The SSH trust file could not be read. The operator must restore a readable known-hosts file before retrying.\".to_string())?;",
+    "The regular-file-only SSH trust input is bounded to 8 MiB plus one byte and rejects oversized input before selecting the approved host."
+  ],
+  [
+    "src/security/ssh_transport/generated.rs",
+    "let bytes = std::fs::read(capture)?;",
+    "The trusted installed rsync writes this call-owned private capture through the generated recorder. The frozen arguments determine its contents; neither the tool nor the remote host can write it, and the transport vector is checked before use."
+  ]
+]

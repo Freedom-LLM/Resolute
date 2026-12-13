@@ -1,0 +1,43 @@
+[graph]
+all-features = true
+
+[licenses]
+version = 2
+allow = [
+    "AGPL-3.0-only",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "CDLA-Permissive-2.0",
+    "CC0-1.0",
+    "ISC",
+    "MIT",
+    "MPL-2.0",
+    "Unicode-3.0",
+    "Unlicense",
+    "Zlib",
+    "0BSD",
+]
+confidence-threshold = 0.93
+
+[[licenses.exceptions]]
+name = "resolute"
+allow = ["AGPL-3.0-only"]
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+
+[advisories]
+version = 2
+yanked = "deny"
+ignore = [
+    { id = "RUSTSEC-2024-0320", reason = "yaml-rust is unmaintained rather than vulnerable, reaches the tree only as a syntax-highlighting dependency, and parses only the theme and grammar files shipped inside the binary" },
+    { id = "RUSTSEC-2025-0141", reason = "bincode is unmaintained rather than vulnerable, reaches the tree only as a syntax-highlighting dependency, and decodes only the highlighting assets shipped inside the binary" },
+]

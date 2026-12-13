@@ -1,0 +1,607 @@
+[
+  [
+    "src/acceptance/checklist.rs",
+    ".and_then(|()| std::fs::write(paths.user_dir.join(CONFIG_FILE), &body))",
+    "Acceptance measurements write an isolated scratch configuration, not live daemon state."
+  ],
+  [
+    "src/acceptance/checklist.rs",
+    "std::fs::write(&pid_file, pid.to_string())",
+    "Acceptance measurements write an isolated scratch PID fixture, not the daemon PID."
+  ],
+  [
+    "src/acceptance/checklist.rs",
+    "std::fs::write(at.join(CONFIG_FILE), text)",
+    "Acceptance measurements write an isolated scratch configuration fixture."
+  ],
+  [
+    "src/agents/wake.rs",
+    "crate::storage::atomic::open_regular_for_append(std::fs::OpenOptions::new().create(true).append(true).mode(crate::storage::perms::DATA_DEFAULT), 0, &path)",
+    "Delivery claims use the nonblocking regular-file append opener before flock; existing creation mode and symlink policy are retained."
+  ],
+  [
+    "src/backup/mod.rs",
+    "let file = crate::storage::atomic::open_regular_for_write(std::fs::OpenOptions::new().create(true).truncate(false).read(true).write(true).mode(0o600), 0, &folder.join(BACKUP_SET_LOCK)).map_err(|err| backup_folder_refused(folder, &err))?;",
+    "Backup-set lock uses the nonblocking regular-file house opener before locking."
+  ],
+  [
+    "src/backup/mod.rs",
+    "let mut file = crate::storage::atomic::open_regular_for_append(std::fs::OpenOptions::new().create(true).append(true).mode(0o600), libc::O_NOFOLLOW, journal).map_err(|e| format!(\"{}: {e}\", journal.display()))?;",
+    "Chunk journal uses the nonblocking no-follow regular-file append opener before writing or syncing; existing creation mode is retained."
+  ],
+  [
+    "src/cli/backup_cmd.rs",
+    "match std::fs::OpenOptions::new().write(true).create_new(true).mode(0o600).open(&path) {",
+    "Writeability probe uses exclusive create_new and cannot open a planted existing node."
+  ],
+  [
+    "src/cli/catalog_cmd.rs",
+    ".and_then(|()| crate::storage::atomic::copy_regular_replacing(from.join(&member), &target).map(|_| ()))",
+    "Installed project skill copy uses the regular-file replacement helper."
+  ],
+  [
+    "src/cli/catalog_cmd.rs",
+    ".and_then(|()| std::fs::write(&path, body));",
+    "Explicit source-package scaffold is created in an operator-chosen new source directory, not managed daemon or project metadata."
+  ],
+  [
+    "src/cli/doctor.rs",
+    "std::fs::OpenOptions::new().write(true).create_new(true).mode(0o600).custom_flags(libc::O_NOFOLLOW).open(&probe).map(drop)",
+    "Writeability probe uses exclusive create_new and cannot open an existing node."
+  ],
+  [
+    "src/cli/plugins_cmd.rs",
+    "let written = std::fs::OpenOptions::new().write(true).create_new(true).open(&path).and_then(|mut file| std::io::Write::write_all(&mut file, body.as_bytes()));",
+    "A new plugin's starter files are created exclusively inside the folder the command just made, so nothing existing is written over."
+  ],
+  [
+    "src/cli/secret.rs",
+    "let mut terminal = std::fs::OpenOptions::new().read(true).write(true).open(\"/dev/tty\").map_err(|err| {",
+    "The operator's password for an owner act is read from the controlling terminal only, never from standard input; the terminal is a device, opened read-write to turn echo off and write the prompt, and no file is created or truncated."
+  ],
+  [
+    "src/config/edit.rs",
+    "let fd = unsafe { libc::openat(directory.as_raw_fd(), name.as_ptr(), flags | libc::O_CLOEXEC | libc::O_NOFOLLOW, mode as libc::mode_t) };",
+    "Relative native opener retains the directory descriptor and O_NOFOLLOW; writable callers below separately require a regular descriptor or exclusive creation."
+  ],
+  [
+    "src/config/edit.rs",
+    "let lock = open_relative(directory, c\"config.toml.lock\", libc::O_CREAT | libc::O_RDWR | libc::O_NONBLOCK, 0o600)",
+    "Configuration lock opens nonblocking and checks the held descriptor is a regular file before locking."
+  ],
+  [
+    "src/config/edit.rs",
+    "let mut file = open_relative(directory, &temp, libc::O_CREAT | libc::O_EXCL | libc::O_WRONLY, mode)",
+    "Configuration staging opens with O_EXCL before atomic publication."
+  ],
+  [
+    "src/config/edit.rs",
+    "std::fs::OpenOptions::new().write(true).create_new(true).mode(mode).open(temp)",
+    "Fresh configuration staging uses exclusive create_new."
+  ],
+  [
+    "src/daemon/device_door.rs",
+    "let lock=atomic::open_regular_for_write(std::fs::OpenOptions::new().create(true).truncate(false).read(true).write(true).mode(0o600), libc::O_NOFOLLOW, &home.join(crate::storage::lock::lock_name_of(\"device_keys\"))).map_err(|e|e.to_string())?;",
+    "Device key lock uses the nonblocking regular-file house opener."
+  ],
+  [
+    "src/daemon/device_record.rs",
+    "let lock=crate::storage::atomic::open_regular_for_write(std::fs::OpenOptions::new().create(true).truncate(false).write(true).mode(0o600), libc::O_NOFOLLOW, &held.join(LOCK_NAME)).map_err(|error|error.to_string())?;",
+    "Device record lock uses the nonblocking regular-file house opener."
+  ],
+  [
+    "src/daemon/pidfile.rs",
+    ".write(true)",
+    "PID acquire validates path ownership and type, opens nonblocking without following links, and checks the held file before writing."
+  ],
+  [
+    "src/daemon/pidfile.rs",
+    "let file = crate::storage::atomic::open_regular_for_write(",
+    "Daemon start lock uses the nonblocking regular-file house opener."
+  ],
+  [
+    "src/daemon/pidfile.rs",
+    "std::fs::OpenOptions::new().create(true).truncate(false).write(true).mode(0o600),",
+    "Options passed to the regular-file house opener for the daemon start lock."
+  ],
+  [
+    "src/events/auth.rs",
+    "let mut file = std::fs::OpenOptions::new().write(true).create_new(true).mode(0o600).custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK).open(&path)?;",
+    "Fresh event key uses exclusive create_new and O_NOFOLLOW."
+  ],
+  [
+    "src/events/chain.rs",
+    "let file = atomic::open_regular_for_write(std::fs::OpenOptions::new().write(true).create(true).mode(mode),",
+    "Pending append receipt is a non-append regular-file guarded writer."
+  ],
+  [
+    "src/projects/repo.rs",
+    "let mut copy = std::fs::OpenOptions::new().write(true).create_new(true).mode(0o600).custom_flags(libc::O_NOFOLLOW).open(into.join(&name)).map_err(|err| unread(&git.join(&name), err))?;",
+    "History snapshot copy: exclusive create_new with O_NOFOLLOW inside the share's own 0700 snapshot folder; the source is opened beneath .git with no link followed."
+  ],
+  [
+    "src/projects/mod.rs",
+    "let mut file = crate::storage::atomic::open_regular_for_append(std::fs::OpenOptions::new().read(true).create(true).append(true).mode(crate::storage::perms::DATA_DEFAULT), libc::O_NOFOLLOW, &path)",
+    "Project log uses the nonblocking no-follow regular-file append opener on its held-directory path before tail inspection or writing; creation mode is retained."
+  ],
+  [
+    "src/projects/mod.rs",
+    "let guard = crate::storage::atomic::open_regular_for_write(std::fs::OpenOptions::new().create(true).read(true).write(true).mode(crate::storage::perms::DATA_DEFAULT), libc::O_NOFOLLOW, &lock_path).map_err(|err| format!(\"No project was created. Project creation could not be locked at {}: {err}. It must be a regular file this account can write, not a pipe, folder or link: remove what is there or fix its permissions, then create the project again.\", lock_path.display()))?;",
+    "Named project creation lock uses the nonblocking regular-file house opener before locking."
+  ],
+  [
+    "src/reporting/history.rs",
+    "let mut file = directory.open_held_entry(c\"metrics.jsonl.unread\", libc::O_WRONLY | libc::O_APPEND | libc::O_CREAT, policy.mode_for(crate::storage::perms::Class::Data))",
+    "History repair opens its fixed unread-lines aside relative to the held project directory with O_NOFOLLOW and O_NONBLOCK, regular-file and hard-link checks, before chmod or append."
+  ],
+  [
+    "src/sandbox/cgroup.rs",
+    ".write(true)",
+    "Writes cgroup.procs in the kernel cgroup filesystem, not daemon/project records."
+  ],
+  [
+    "src/sandbox/cgroup.rs",
+    "std::fs::write(self.path.join(file), value)",
+    "Writes kernel cgroup controller settings, not daemon/project records."
+  ],
+  [
+    "src/sandbox/kill.rs",
+    "std::fs::write(at.join(\"cgroup.kill\"), b\"1\").is_ok()",
+    "Writes the kernel cgroup.kill control, not a regular data record."
+  ],
+  [
+    "src/sandbox/landlock.rs",
+    "let fd = unsafe { libc::open(name.as_ptr(), libc::O_PATH | libc::O_CLOEXEC) };",
+    "O_PATH obtains a filesystem-rule descriptor and cannot write file bytes."
+  ],
+  [
+    "src/sandbox/landlock.rs",
+    "let parent = unsafe { libc::open(c\"/proc/self\".as_ptr(), libc::O_PATH | libc::O_CLOEXEC) };",
+    "O_PATH obtains the process directory descriptor and cannot write file bytes."
+  ],
+  [
+    "src/sandbox/netns.rs",
+    "let null = libc::open(DEV_NULL.as_ptr() as *const libc::c_char, libc::O_RDWR);",
+    "Opens the deliberate /dev/null device for child redirection, outside managed records."
+  ],
+  [
+    "src/sandbox/netns.rs",
+    "libc::open(",
+    "Opens a process network-namespace descriptor read-only."
+  ],
+  [
+    "src/sandbox/recovery.rs",
+    "let raw = unsafe { libc::openat(directory.as_raw_fd(), c\"cgroup.procs\".as_ptr(), libc::O_RDONLY | libc::O_CLOEXEC | libc::O_NOFOLLOW) };",
+    "Reads cgroup.procs with O_RDONLY; included to review native open flags."
+  ],
+  [
+    "src/sandbox/spawn.rs",
+    "let fd = unsafe { libc::open(path, libc::O_WRONLY) };",
+    "Writes kernel process UID/GID maps for a sandbox child, outside managed records."
+  ],
+  [
+    "src/sandbox/spawn.rs",
+    "std::fs::write(&path, b\"\")?;",
+    "Creates an absent mount placeholder in private sandbox scratch, not a managed record."
+  ],
+  [
+    "src/sandbox/spawn.rs",
+    "std::fs::write(&target, b\"\")?;",
+    "Creates an absent mount placeholder in private sandbox scratch, not a managed record."
+  ],
+  [
+    "src/setup/systemd.rs",
+    "let fd = unsafe { libc::openat(parent.as_raw_fd(), name.as_ptr(), libc::O_RDONLY | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC) };",
+    "Read-only O_NOFOLLOW directory open relative to the held parent descriptor while the root checker walks an account's unit folder; nothing is written."
+  ],
+  [
+    "src/setup/systemd.rs",
+    "std::fs::copy(&path, &backup).map_err(|err| crate::storage::obstacle::with_its_repair(&backup, err))?;",
+    "Explicit service-unit backup is in operating-system configuration, outside daemon data and project metadata."
+  ],
+  [
+    "src/skills/install.rs",
+    "crate::storage::atomic::write_regular(&at, bytes).map_err(|err| crate::storage::obstacle::with_its_repair(&at, err).to_string())?;",
+    "Installed package member uses the regular-file write helper."
+  ],
+  [
+    "src/skills/install.rs",
+    "crate::storage::atomic::write_regular(&sig, &package.signature).map_err(|err| crate::storage::obstacle::with_its_repair(&sig, err).to_string())?;",
+    "Installed package signature uses the regular-file write helper."
+  ],
+  [
+    "src/skills/install.rs",
+    "crate::storage::atomic::write_regular(&trust, package.trust.as_str()).map_err(|err| {",
+    "Installed package trust metadata uses the regular-file write helper."
+  ],
+  [
+    "src/skills/install.rs",
+    "match crate::storage::atomic::copy_regular_replacing(target.join(kept), fresh.join(kept)) {",
+    "Carried agent record uses the regular-file copy replacement helper."
+  ],
+  [
+    "src/storage/archive.rs",
+    "let mut file = super::atomic::open_regular_for_write(std::fs::OpenOptions::new().write(true).create(true)",
+    "Archive member opens nonblocking and validates the descriptor before writing."
+  ],
+  [
+    "src/storage/atomic.rs",
+    ".create_new(true)",
+    "Atomic staging file uses exclusive create_new before publication."
+  ],
+  [
+    "src/storage/atomic.rs",
+    ".write(true)",
+    "Atomic staging write options are combined with exclusive create_new."
+  ],
+  [
+    "src/storage/atomic.rs",
+    "OpenOptions::new().create(true).append(true).read(true).mode(policy.mode_for(Class::Data)),",
+    "Append writer uses the regular-file append opener."
+  ],
+  [
+    "src/storage/atomic.rs",
+    "let file = match open_regular_for_write(std::fs::OpenOptions::new().read(true).write(true), libc::O_NOFOLLOW, path) {",
+    "Tail repair opens nonblocking and validates a regular descriptor before inspecting or truncating."
+  ],
+  [
+    "src/storage/atomic.rs",
+    "let kept = open_regular_for_append(std::fs::OpenOptions::new().create(true).append(true).mode(mode), libc::O_NOFOLLOW, &torn_tail_path(path)).and_then(|mut kept| {",
+    "Torn-tail preservation is append-only and uses the regular-file append opener."
+  ],
+  [
+    "src/storage/atomic.rs",
+    "let mut destination = OpenOptions::new().write(true).create_new(true).open(to)?;",
+    "Copy into a fresh destination uses exclusive create_new."
+  ],
+  [
+    "src/storage/atomic.rs",
+    "let mut destination = open_regular_for_write(OpenOptions::new().create(true).write(true), 0, to.as_ref())?;",
+    "Replacing copy opens and checks a regular descriptor before truncating and copying."
+  ],
+  [
+    "src/storage/atomic.rs",
+    "let mut file = open_regular_for_write(OpenOptions::new().create(true).write(true), 0, path)?;",
+    "Whole-file writer opens and checks a regular descriptor before truncating and writing."
+  ],
+  [
+    "src/storage/atomic.rs",
+    "open_regular_for_write(options, flags, path)",
+    "Append compatibility wrapper delegates to the regular-file write opener."
+  ],
+  [
+    "src/storage/drafts.rs",
+    ".write(true), libc::O_NOFOLLOW, &path) {",
+    "Draft lease options go through the regular-file write opener before locking."
+  ],
+  [
+    "src/storage/drafts.rs",
+    "let file = match super::atomic::open_regular_for_write(OpenOptions::new()",
+    "Draft lease cleanup uses the nonblocking regular-file write opener."
+  ],
+  [
+    "src/storage/lock.rs",
+    "std::fs::OpenOptions::new().create(true).append(true).mode(super::perms::DATA_DEFAULT),",
+    "Shared lock companion opens append-only through open_regular_for_append, which refuses a non-regular file before flock."
+  ],
+  [
+    "src/storage/logrotate.rs",
+    "let file = match std::fs::OpenOptions::new().read(true).write(true).custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK).open(&path) {",
+    "Rotation opens nonblocking without O_TRUNC and checks regular metadata before mutation."
+  ],
+  [
+    "src/storage/logrotate.rs",
+    "let mut archive = std::fs::OpenOptions::new().write(true).create_new(true).mode(policy.mode_for(Class::Data)).custom_flags(libc::O_NOFOLLOW).open(&copy)?;",
+    "Archive copy opens with exclusive create_new."
+  ],
+  [
+    "src/storage/logrotate.rs",
+    "let open = || super::atomic::open_regular_for_append(std::fs::OpenOptions::new().create(true).append(true).mode(policy.mode_for(Class::Data)), libc::O_NOFOLLOW, path);",
+    "Auxiliary history append uses the regular-file append opener."
+  ],
+  [
+    "src/storage/perms.rs",
+    "options.create(true).mode(policy.mode_for(Class::Data));",
+    "Database creation options are combined with nonblocking access and a regular-descriptor check."
+  ],
+  [
+    "src/storage/perms.rs",
+    "options.read(true).write(true).custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK);",
+    "Database access is nonblocking and checks regular descriptor metadata before returning."
+  ],
+  [
+    "src/storage/perms.rs",
+    "std::fs::OpenOptions::new().read(true).write(true).create_new(true).mode(policy.mode_for(class)).open(path)",
+    "Fresh permission-controlled file uses exclusive create_new."
+  ],
+  [
+    "src/storage/tree.rs",
+    "let mut output = std::fs::OpenOptions::new().write(true).create_new(true).custom_flags(libc::O_NOFOLLOW).open(&target)?;",
+    "Plugin tree copy uses exclusive create_new and O_NOFOLLOW for each output."
+  ],
+  [
+    "src/tools/beneath.rs",
+    "let descriptor = unsafe { libc::openat(directory.as_raw_fd(), name.as_ptr(), libc::O_RDONLY | libc::O_NOFOLLOW | libc::O_NONBLOCK | libc::O_CLOEXEC) };",
+    "The confined reader behind snapshot restore, the project metric history readers, the startup project manifest read, Scan's secret and license reads and the shell-write undo copy opens its leaf read-only and nonblocking with O_NOFOLLOW beneath a held directory, then checks regular metadata."
+  ],
+  [
+    "src/tools/beneath.rs",
+    "let descriptor = unsafe { libc::openat(directory.as_raw_fd(), name.as_ptr(), libc::O_RDONLY | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_NONBLOCK | libc::O_CLOEXEC) };",
+    "folder_beneath, behind Scan's top-folder open, opens a folder read-only and nonblocking with O_DIRECTORY and O_NOFOLLOW beneath a directory held by the walk down from cwd, so a link at any level is refused and nothing is written."
+  ],
+  [
+    "src/tools/beneath.rs",
+    "libc::O_WRONLY | libc::O_CREAT | libc::O_EXCL | libc::O_NOFOLLOW | libc::O_CLOEXEC,",
+    "Confined staging file uses O_EXCL before rename publication."
+  ],
+  [
+    "src/tools/beneath.rs",
+    "let fd = unsafe { libc::openat(folder.as_raw_fd(), leaf.as_ptr(), libc::O_WRONLY | libc::O_CREAT | libc::O_EXCL | libc::O_NOFOLLOW | libc::O_NONBLOCK | libc::O_CLOEXEC, mode as libc::c_uint) };",
+    "create_new_in, behind the daemon's attachment write, makes a new file beneath a folder descriptor held by a no-follow walk, with O_CREAT|O_EXCL|O_NOFOLLOW, so a file, link or FIFO already at the name is never opened and the next name is tried."
+  ],
+  [
+    "src/tools/beneath.rs",
+    "libc::O_WRONLY | libc::O_CREAT | libc::O_NONBLOCK | libc::O_NOFOLLOW | libc::O_CLOEXEC,",
+    "Confined direct writer opens nonblocking without O_TRUNC and checks regular metadata before truncating."
+  ],
+  [
+    "src/tools/beneath.rs",
+    "libc::open(",
+    "Opens a directory descriptor with O_DIRECTORY for confined traversal."
+  ],
+  [
+    "src/tools/beneath.rs",
+    "libc::openat(",
+    "Native relative opener for directory traversal uses O_DIRECTORY and O_NOFOLLOW."
+  ],
+  [
+    "src/tools/beneath.rs",
+    "libc::openat(",
+    "Native relative opener for a held leaf uses O_PATH and cannot write bytes."
+  ],
+  [
+    "src/tools/beneath.rs",
+    "libc::openat(",
+    "Native relative direct writer uses nonblocking access and a regular-descriptor check before truncation."
+  ],
+  [
+    "src/tools/beneath.rs",
+    "libc::openat(",
+    "Native relative temporary writer uses exclusive O_EXCL creation."
+  ],
+  [
+    "src/update/apply.rs",
+    "let placement = std::fs::OpenOptions::new().read(true).write(true).custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK).open(sibling_named(exe, \".unconfirmed\")).map_err(|why| format!(\"The placement record could not be held for its decision: {why}. Nothing was replaced. The operator should repair the placement record ownership and permissions and retry.\"))?;",
+    "Placement record opens nonblocking and verifies regular metadata before mutation."
+  ],
+  [
+    "src/update/apply.rs",
+    "let mut saved = std::fs::OpenOptions::new().write(true).create_new(true).mode(mode).custom_flags(libc::O_NOFOLLOW).open(previous).map_err(|why| format!(\"The running binary could not be kept: {why}. Nothing was replaced. The operator should repair the rollback binary path and its ownership and permissions, then retry.\"))?;",
+    "Rollback binary copy uses exclusive create_new."
+  ],
+  [
+    "src/update/apply.rs",
+    "let open = || std::fs::OpenOptions::new().read(true).write(true).custom_flags(libc::O_NOFOLLOW).open(&path);",
+    "Updater lock opens read-write without truncation and checks regular metadata before locking."
+  ],
+  [
+    "src/tools/beneath.rs",
+    "let fd = opened(unsafe { libc::openat(directory.as_raw_fd(), name.as_ptr(), libc::O_WRONLY | libc::O_APPEND | libc::O_CREAT | libc::O_NOFOLLOW | libc::O_NONBLOCK | libc::O_CLOEXEC, mode as libc::mode_t) })",
+    "Project lock companions are opened relative to a held directory with O_NOFOLLOW and O_NONBLOCK, checked as regular, and then locked through the held file."
+  ],
+  [
+    "src/tools/report.rs",
+    "let descriptor = unsafe { libc::openat(project.as_raw_fd(), c\".resolute\".as_ptr(), libc::O_RDONLY | libc::O_NOFOLLOW | libc::O_DIRECTORY | libc::O_CLOEXEC) };",
+    "Report opens the fixed data directory relative to its pinned project with O_NOFOLLOW and O_DIRECTORY; only its held descriptor is tightened."
+  ],
+  [
+    "src/tools/report.rs",
+    "let descriptor = unsafe { libc::openat(self.directory.as_raw_fd(), name.as_ptr(), flags | libc::O_NOFOLLOW | libc::O_NONBLOCK | libc::O_CLOEXEC, mode as libc::c_uint) };",
+    "Report opens history and lock entries relative to its held data directory with O_NOFOLLOW and O_NONBLOCK, checking the descriptor is regular before locking, changing mode or writing."
+  ],
+  [
+    "src/tools/report.rs",
+    "let file = self.open_held_entry(&name, libc::O_WRONLY | libc::O_APPEND | libc::O_CREAT, crate::storage::perms::DATA_DEFAULT).map_err(&fault)?;",
+    "Report opens history and lock entries relative to its held data directory with O_NOFOLLOW and O_NONBLOCK, checking the descriptor is regular before locking, changing mode or writing."
+  ],
+  [
+    "src/tools/report.rs",
+    "let mut file = directory.open_held_entry(c\"metrics.jsonl\", libc::O_CREAT | libc::O_APPEND | libc::O_RDWR, policy.mode_for(crate::storage::perms::Class::Data))",
+    "Report opens history and lock entries relative to its held data directory with O_NOFOLLOW and O_NONBLOCK, checking the descriptor is regular before locking, changing mode or writing."
+  ],
+  [
+    "src/install/tools.rs",
+    "let descriptor = unsafe { libc::openat(opened_parent.as_raw_fd(), name.as_ptr(), libc::O_RDONLY | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC) };",
+    "The managed tools store walks its private folders one component at a time, read-only, with O_DIRECTORY and O_NOFOLLOW, so no link inside the store is followed."
+  ],
+  [
+    "src/install/tools.rs",
+    "match std::fs::OpenOptions::new().write(true).create_new(true).mode(0o600).custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK).open(&path) {",
+    "The managed runtime's empty npm configuration files are created exclusively (create_new, O_NOFOLLOW, mode 0600) and nothing is written to them; each is then checked to be an owned, private, unlinked, empty regular file before npm is pointed at it."
+  ],
+  [
+    "src/install/tools.rs",
+    "let mut file = std::fs::OpenOptions::new().write(true).create_new(true).mode(0o600).custom_flags(libc::O_NOFOLLOW).open(installation.stage_home.join(\"review.json\"))?;",
+    "An install's review record is created exclusively (create_new, O_NOFOLLOW, mode 0600) in its own private staging folder."
+  ],
+  [
+    "src/install/tools.rs",
+    "let file = std::fs::OpenOptions::new().write(true).create_new(true).mode(0o600).custom_flags(libc::O_NOFOLLOW).open(&marker)?;",
+    "The publication's recovery-needed marker is created exclusively (create_new, O_NOFOLLOW, mode 0600) inside the install's own staging folder before anything is published, so a crash mid-publication leaves the marker that recovery reads."
+  ],
+  [
+    "src/install/tools.rs",
+    "match std::fs::OpenOptions::new().write(true).create_new(true).mode(0o600).custom_flags(libc::O_NOFOLLOW).open(&startup) {",
+    "The trusted Python startup file is created exclusively (create_new, O_NOFOLLOW, mode 0600) under the runtime lock, then verified byte for byte."
+  ],
+  [
+    "src/install/tools.rs",
+    "std::fs::copy(source.join(&entry), target)?;",
+    "Staging copies the tools store into the install's own private staging folder, which the copy walk creates fresh, after each file's bytes are taken from the free-disk reserve; nothing outside it is written."
+  ],
+  [
+    "src/install/tools.rs",
+    "let mut file=std::fs::OpenOptions::new().read(true).write(true).custom_flags(libc::O_NOFOLLOW).open(&startup)?;",
+    "The existing startup file is opened once O_NOFOLLOW and verified on that descriptor as a private single-link regular file holding this build's or the previous build's exact text; only the previous build's text is rewritten, through the same descriptor, under the runtime lock."
+  ],
+  [
+    "src/sandbox/spawn.rs",
+    "let fd = unsafe { libc::openat(opened.as_raw_fd(), name.as_ptr(), libc::O_PATH | libc::O_NOFOLLOW | libc::O_CLOEXEC) };",
+    "A path-only descriptor for one component under a granted root, opened relative to the root's verified descriptor without following links; O_PATH can neither read nor write the file, and it is only handed to the sandbox as the rule's subject."
+  ],
+  [
+    "src/storage/listing.rs",
+    "let opened = unsafe { libc::openat(self.held.as_raw_fd(), name.as_ptr(), flags | libc::O_NOFOLLOW | libc::O_CLOEXEC) };",
+    "A descriptor beneath a held folder, opened without following links; every caller passes O_PATH or O_RDONLY, so it can never write the file."
+  ],
+  [
+    "src/install/tools.rs",
+    "let mut file = std::fs::OpenOptions::new().write(true).create_new(true).mode(0o600).custom_flags(libc::O_NOFOLLOW).open(publication_intent(home))?;",
+    "The publication intent record is created exclusively (create_new, O_NOFOLLOW, mode 0600) in the managed tools store before a publication starts, so recovery after a crash knows which stage was being published."
+  ],
+  [
+    "src/install/tools.rs",
+    "let descriptor = unsafe { libc::openat(parent.as_raw_fd(), named.as_ptr(), libc::O_RDONLY | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC) };",
+    "Fresh per-call npm cache directory is created exclusively beneath the pinned session temporary directory; this no-follow read-only directory descriptor verifies the new child identity before environment publication."
+  ],
+  [
+    "src/sandbox/netns.rs",
+    "std::fs::OpenOptions::new().write(true).create_new(true).mode(0o444).open(held.fetch.join(\".curlrc\"))?;",
+    "Exclusive creation of an empty fixed-name fetch configuration in newly owned private scratch; create_new cannot follow or truncate an existing entry."
+  ],
+  [
+    "src/sandbox/netns.rs",
+    "std::fs::OpenOptions::new().write(true).create_new(true).mode(0o444).open(made.join(PID_NAMESPACE_MARK)).and_then(|mut mark| std::io::Write::write_all(&mut mark, namespace.as_encoded_bytes()))",
+    "Exclusive creation of the fixed-name pid namespace marker in session scratch this process just made; create_new cannot follow or truncate an existing entry."
+  ],
+  [
+    "src/sandbox/spawn.rs",
+    "let _ = crate::storage::atomic::open_regular_for_write(std::fs::OpenOptions::new().write(true).create(true), libc::O_NOFOLLOW, target)?;",
+    "Namespace mount placeholder uses the regular-file house opener with O_NOFOLLOW and nonblocking fstat; atomic create-or-open preserves existing bytes without exists-then-truncate."
+  ],
+  [
+    "src/sandbox/spawn.rs",
+    "let fd = unsafe { libc::openat(opened.as_raw_fd(), name.as_ptr(), libc::O_PATH | libc::O_NOFOLLOW | libc::O_CLOEXEC) };",
+    "The bounded alias walk holds a nofollow O_PATH descriptor for a listed child to inspect its inode and type; it cannot write, create or truncate."
+  ],
+  [
+    "src/sandbox/spawn.rs",
+    "let fd = unsafe { libc::openat(opened.as_raw_fd(), name.as_ptr(), libc::O_PATH | libc::O_NOFOLLOW | libc::O_CLOEXEC) };",
+    "The bounded alias walk reopens a deferred directory beneath its held parent with O_PATH and O_NOFOLLOW before descending; no data write is possible."
+  ],
+  [
+    "src/sandbox/spawn.rs",
+    "let target_fd = libc::open(target.as_ptr(), libc::O_PATH | libc::O_NOFOLLOW | libc::O_CLOEXEC);",
+    "The prepared marker mount pins its existing symlink target with O_PATH and O_NOFOLLOW, fstats both held identities before binding and closes the descriptor; it cannot create, truncate or write."
+  ],
+  [
+    "src/sandbox/spawn.rs",
+    "let fd = unsafe { libc::open(named.as_ptr(), flags) };",
+    "The central metadata opener always sets O_PATH and O_CLOEXEC, preserves each caller's explicit final-link policy and never grants data reads, writes, creation or truncation."
+  ],
+  [
+    "src/sandbox/spawn.rs",
+    "let fd = libc::open(plan.tmp.as_ptr(), libc::O_PATH | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC);",
+    "The pre-exec mountpoint builder pins the already bound temporary directory without following a link; this is metadata access only."
+  ],
+  [
+    "src/sandbox/spawn.rs",
+    "let created = temporary_open_at(parent.as_raw_fd(), &point.name, libc::O_WRONLY | libc::O_CREAT | libc::O_EXCL | libc::O_NOFOLLOW | libc::O_CLOEXEC, 0o600);",
+    "Only an empty exclusive regular mountpoint is created beneath the held temporary-root descriptor with openat2 BENEATH and NO_SYMLINKS. An existing entry is opened with O_PATH and fstat checked instead; its data is never overwritten."
+  ],
+  [
+    "src/sandbox/spawn.rs",
+    "let raw = unsafe { libc::openat(opened.as_raw_fd(), name.as_ptr(), libc::O_PATH | libc::O_CLOEXEC | libc::O_NOFOLLOW) };",
+    "An O_PATH descriptor inspects the named entry without data-write access; O_NOFOLLOW retains the entry identity."
+  ],
+  [
+    "src/sandbox/spawn.rs",
+    "let source_fd = libc::open(link.projected_path.as_ptr(), libc::O_PATH | libc::O_NOFOLLOW | libc::O_CLOEXEC);",
+    "The namespace child opens its prepared projected marker with O_PATH for descriptor binding and verifies identity; this grants no data-write access."
+  ],
+  [
+    "src/tools/paths/git_registry.rs",
+    "let fd = unsafe { libc::open(path.as_ptr(), libc::O_PATH | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC) };",
+    "hold_directory: O_PATH with O_DIRECTORY and O_NOFOLLOW obtains a folder descriptor for lookups and cannot write file bytes."
+  ],
+  [
+    "src/tools/paths/git_registry.rs",
+    "let fd = unsafe { libc::openat(root.as_raw_fd(), name.as_ptr(), libc::O_PATH | libc::O_DIRECTORY | libc::O_CLOEXEC) };",
+    "open_through_links: O_PATH with O_DIRECTORY opens a linked parent folder of a protected Git name for lookups only and cannot write file bytes."
+  ],
+  [
+    "src/tools/paths/git_registry.rs",
+    "let fd = unsafe { libc::openat(git.as_raw_fd(), lock.as_ptr(), libc::O_WRONLY | libc::O_CREAT | libc::O_EXCL | libc::O_NOFOLLOW | libc::O_CLOEXEC, 0o644) };",
+    "put_head_back_on: git's own HEAD lock is created exclusively (O_EXCL, no link followed) beneath the held Git folder, written with one ref line and renamed over HEAD, as git itself does; an existing lock means another git holds HEAD and the re-attach is skipped."
+  ],
+  [
+    "src/sandbox/netns.rs",
+    "std::fs::OpenOptions::new().write(true).create_new(true).mode(0o444).open(held.fetch.join(\"parallelrc\"))?;",
+    "Exclusive empty parallel profile creation in newly owned private fetch scratch, before publication of its read-only directory."
+  ],
+  [
+    "src/sandbox/netns.rs",
+    "let mut raw = unsafe { libc::openat(parent.as_raw_fd(), component.as_ptr(), libc::O_PATH | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC) };",
+    "Opens an existing intermediate profile directory beneath a held HOME descriptor with O_PATH, O_DIRECTORY and O_NOFOLLOW; no write or creation occurs."
+  ],
+  [
+    "src/sandbox/netns.rs",
+    "raw = unsafe { libc::openat(parent.as_raw_fd(), component.as_ptr(), libc::O_PATH | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC) };",
+    "Pins a freshly created intermediate profile directory beneath its held parent with O_PATH, O_DIRECTORY and O_NOFOLLOW."
+  ],
+  [
+    "src/sandbox/netns.rs",
+    "let raw = unsafe { libc::openat(parent.as_raw_fd(), leaf.as_ptr(), libc::O_PATH | libc::O_NOFOLLOW | libc::O_CLOEXEC) };",
+    "Inspects the profile leaf itself with O_PATH and O_NOFOLLOW before checking its type or quarantining a conflicting object; a FIFO is never opened for reading."
+  ],
+  [
+    "src/sandbox/netns.rs",
+    "unsafe { libc::openat(parent.as_raw_fd(), leaf.as_ptr(), libc::O_PATH | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC) }",
+    "Pins the newly created profile directory beneath its held HOME parent with O_PATH, O_DIRECTORY and O_NOFOLLOW."
+  ],
+  [
+    "src/sandbox/netns.rs",
+    "unsafe { libc::openat(parent.as_raw_fd(), leaf.as_ptr(), libc::O_WRONLY | libc::O_CREAT | libc::O_EXCL | libc::O_NOFOLLOW | libc::O_CLOEXEC, if reset { 0o444 } else { 0o600 }) }",
+    "Creates an empty profile file exclusively beneath its held HOME parent using O_EXCL and O_NOFOLLOW; a replaced name cannot redirect the write."
+  ],
+  [
+    "src/sandbox/spawn.rs",
+    "let mut current = libc::open(c\"/\".as_ptr(), libc::O_PATH | libc::O_DIRECTORY | libc::O_CLOEXEC);",
+    "Opens the namespace root with O_PATH and O_DIRECTORY to start a descriptor-relative mount-target walk; no write or creation occurs."
+  ],
+  [
+    "src/sandbox/spawn.rs",
+    "let next = libc::openat(current, name.as_ptr().cast(), libc::O_PATH | libc::O_NOFOLLOW | libc::O_CLOEXEC);",
+    "Pins one namespace mount-target component with O_PATH and O_NOFOLLOW, then rejects symlinks and unlinked objects before proceeding."
+  ],
+  [
+    "src/sandbox/spawn.rs",
+    "let mut parent = libc::open(c\"/\".as_ptr(), libc::O_PATH | libc::O_DIRECTORY | libc::O_CLOEXEC);",
+    "Opens the namespace root with O_PATH and O_DIRECTORY to start a descriptor-relative mount-target walk; no write or creation occurs."
+  ],
+  [
+    "src/sandbox/spawn.rs",
+    "let next = libc::openat(parent, component.as_ptr(), flags);",
+    "Pins a GNU parallel bind-target component using precomputed O_PATH and O_NOFOLLOW flags; target type and identity must match the held host entry before mounting."
+  ],
+  [
+    "src/sandbox/spawn.rs",
+    "let _opened = crate::storage::atomic::open_regular_for_write(std::fs::OpenOptions::new().write(true).create(true).truncate(false), libc::O_NOFOLLOW, &named)?;",
+    "The nonblocking regular-file house opener creates or holds a placeholder through its pinned HOME parent without following links or truncating existing bytes."
+  ],
+  [
+    "src/security/host_key_offer.rs",
+    "let mut file=std::fs::OpenOptions::new().write(true).custom_flags(libc::O_NOFOLLOW|libc::O_CLOEXEC).open(path)",
+    "The no-follow descriptor is checked for regular-file type and the current owner before recording the actual public host-key offer; the call precreates this private file."
+  ],
+  [
+    "src/security/ssh_transport/call.rs",
+    ".write(true)",
+    "The call creates this material file exclusively inside its atomically created private directory, with no-follow and close-on-exec flags; only generated trusted configuration or launcher bytes are written."
+  ],
+  [
+    "src/security/ssh_transport/call.rs",
+    ".create_new(true)",
+    "Each generated call material file is created exclusively under the private call directory; an existing path cannot be replaced and the directory is removed when the call ends."
+  ]
+]

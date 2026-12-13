@@ -1,0 +1,12 @@
+
+[skill]
+name = "test-runner"
+version = "1.0.0"
+summary = "Test execution patterns and result interpretation"
+when_to_use = """
+Use this skill when running a project's tests, when a test suite's output has \
+to be interpreted, and before reporting that tests pass. Use it whenever a \
+result is about to become a claim.
+"""
+license = "AGPL-3.0"
+created_by = "fl"

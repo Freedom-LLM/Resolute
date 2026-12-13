@@ -1,0 +1,10 @@
+[Unit]
+Description=Resolute daemon socket
+
+[Socket]
+ListenStream=%h/.resolute/resolute.sock
+SocketMode=0600
+Accept=no
+
+[Install]
+WantedBy=sockets.target

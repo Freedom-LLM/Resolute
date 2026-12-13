@@ -1,0 +1,12 @@
+
+[skill]
+name = "commit-hygiene"
+version = "1.0.0"
+summary = "Commit message standards and formatting"
+when_to_use = """
+Use this skill before making a commit, when splitting work into commits, and \
+when a commit message has to explain a change somebody will read months later. \
+Use it when asked to commit, not only when asked about commits.
+"""
+license = "AGPL-3.0"
+created_by = "fl"

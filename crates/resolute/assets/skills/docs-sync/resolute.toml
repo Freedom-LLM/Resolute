@@ -1,0 +1,12 @@
+
+[skill]
+name = "docs-sync"
+version = "1.0.0"
+summary = "Documentation maintenance and sync"
+when_to_use = """
+Use this skill when documentation has to be brought back in line with the code \
+- after a behavior change, a rename, a removal, or when a reader has followed \
+the docs and got a different result.
+"""
+license = "AGPL-3.0"
+created_by = "fl"

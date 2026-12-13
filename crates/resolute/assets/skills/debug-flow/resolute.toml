@@ -1,0 +1,12 @@
+
+[skill]
+name = "debug-flow"
+version = "1.0.0"
+summary = "Systematic debugging methodology"
+when_to_use = """
+Use this skill when something is broken and the cause is not yet known - a \
+failing test, a crash, a wrong result, an intermittent failure. Use it before \
+proposing a fix, not after.
+"""
+license = "AGPL-3.0"
+created_by = "fl"

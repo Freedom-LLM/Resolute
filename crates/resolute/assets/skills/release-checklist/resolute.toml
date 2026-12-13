@@ -1,0 +1,12 @@
+
+[skill]
+name = "release-checklist"
+version = "1.0.0"
+summary = "Release preparation and verification"
+when_to_use = """
+Use this skill when cutting a release, tagging a version, publishing an \
+artifact, or verifying that a release is safe to announce. Use it before the \
+tag, not after.
+"""
+license = "AGPL-3.0"
+created_by = "fl"

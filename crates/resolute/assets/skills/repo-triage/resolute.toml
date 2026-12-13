@@ -1,0 +1,12 @@
+
+[skill]
+name = "repo-triage"
+version = "1.0.0"
+summary = "Prioritize and label incoming issues"
+when_to_use = """
+Use this skill when triaging incoming issues - deciding what an issue is, \
+whether it is actionable, how urgent it is, and what it needs before anyone \
+starts work on it.
+"""
+license = "AGPL-3.0"
+created_by = "fl"

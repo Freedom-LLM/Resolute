@@ -1,0 +1,12 @@
+
+[skill]
+name = "docker-compose"
+version = "1.0.0"
+summary = "Container orchestration patterns"
+when_to_use = """
+Use this skill when running, debugging or writing a Docker Compose stack - \
+bringing services up, working out why one will not start, or making a \
+multi-container setup reliable.
+"""
+license = "AGPL-3.0"
+created_by = "fl"

@@ -1,0 +1,4 @@
+abi <abi/4.0>,
+profile resolute /usr/bin/resolute flags=(unconfined) {
+    userns,
+}

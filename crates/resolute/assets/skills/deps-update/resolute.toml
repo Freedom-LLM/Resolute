@@ -1,0 +1,11 @@
+
+[skill]
+name = "deps-update"
+version = "1.0.0"
+summary = "Dependency update workflow"
+when_to_use = """
+Use this skill when updating dependencies, responding to a security advisory, \
+resolving a version conflict, or reviewing an automated dependency bump.
+"""
+license = "AGPL-3.0"
+created_by = "fl"

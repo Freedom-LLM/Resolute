@@ -1,0 +1,30 @@
+
+[mode]
+name = "deep-reasoning"
+version = "1.0.0"
+summary = "Five-gate hard-task discipline"
+license = "AGPL-3.0"
+created_by = "fl"
+touched_fields = ["temperature"]
+
+[layers]
+full = "layer_full.md"
+
+[sampling]
+temperature = 0.2
+
+[policy]
+enforce_gates = []
+nudge_gates = ["SCOPE", "INTEL", "ATTACK", "VERIFY", "REPORT"]
+failure_recovery = true
+
+[conflicts]
+
+[[fragment]]
+trigger = "writes_without_verification"
+threshold = 4
+text = "Gate 4 check: verify the last write at the layer of the claim before continuing."
+
+[[fragment]]
+trigger = "no_done_declaration"
+text = "Gate 1: write DONE = <artifact + the check that proves it> before acting."

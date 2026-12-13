@@ -1,0 +1,11 @@
+
+[skill]
+name = "ci-pipeline"
+version = "1.0.0"
+summary = "CI/CD pipeline setup and debugging"
+when_to_use = """
+Use this skill when setting up or changing a CI pipeline, and when a CI job is \
+failing - especially when it fails in CI and passes locally.
+"""
+license = "AGPL-3.0"
+created_by = "fl"
